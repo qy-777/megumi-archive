@@ -1,0 +1,56 @@
+{
+  "gate": "pre_flight_mccfr_vs_tabular_crosscheck",
+  "STATUS": "PASS",
+  "N": 3,
+  "T": 3,
+  "K": 3,
+  "D_utility_dims": 4,
+  "infoset_key": "full_history_H_t (compile_tree default)",
+  "trajectory_mode": "zero_variance_full_support_enumeration",
+  "n_trajectories": 729,
+  "n_terminal_nodes": 729,
+  "n_infosets": 91,
+  "perfect_recall": true,
+  "tree_nodes": 1093,
+  "batch_configs": 2,
+  "iterations": 200,
+  "check_every": 25,
+  "tabular_exploitability_max": 1.1102230246251565e-16,
+  "tabular_epsilon_max": 2.220446049250313e-16,
+  "max_policy_abs_error": 0.0,
+  "max_utility_abs_error": 0.0,
+  "tolerance": 0.001,
+  "device": "cuda",
+  "weights": [
+    [
+      1.0,
+      0.3,
+      0.2,
+      -0.1
+    ],
+    [
+      1.0,
+      0.3,
+      0.2,
+      -0.1
+    ],
+    [
+      1.0,
+      0.3,
+      0.2,
+      -0.1
+    ]
+  ],
+  "verdict": {
+    "STATUS": "PASS",
+    "gate": "mccfr_vs_tabular_crosscheck",
+    "max_abs_error": 0.0,
+    "max_policy_error": 0.0,
+    "max_utility_error": 0.0,
+    "tolerance": 0.001,
+    "diagnostics": {
+      "hint": "未通过则禁止放行 N=8,T=8,K=4 大规模实验"
+    }
+  },
+  "sha256": {}
+}

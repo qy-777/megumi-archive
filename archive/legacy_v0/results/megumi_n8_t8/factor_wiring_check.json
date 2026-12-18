@@ -1,0 +1,179 @@
+{
+  "STATUS": "PASS",
+  "factors": {
+    "B1": {
+      "suite": "suite_b",
+      "param": "phi_a",
+      "semantics": "A 记忆窗口 Phi_A: 仅最近 1 期 vs 全历史充分统计量",
+      "activation_context": {
+        "kernel_a": 1.0
+      },
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 1.2840726629436858,
+      "diagnostic_delta": 0.120361328125,
+      "wired": true
+    },
+    "B2": {
+      "suite": "suite_b",
+      "param": "phi_m",
+      "semantics": "M 记忆窗口 Phi_M: 仅最近 1 期 vs 全历史",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 1.12374,
+      "diagnostic_delta": 0.16659667968750014,
+      "wired": true
+    },
+    "B3": {
+      "suite": "suite_b",
+      "param": "kernel_a",
+      "semantics": "A 策略核: 固定启发式 Salience-Chaser vs 自适应 MCCFR",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 1.3289869403643806,
+      "diagnostic_delta": 0.284576416015625,
+      "wired": true
+    },
+    "B4": {
+      "suite": "suite_b",
+      "param": "d_motive",
+      "semantics": "D 动机退化: U_D=0 外生随机脉冲 vs 自适应 MCCFR",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 0.2864604393998093,
+      "diagnostic_delta": 0.0007031250000001377,
+      "wired": true
+    },
+    "B5": {
+      "suite": "suite_b",
+      "param": "delta_forget",
+      "semantics": "非完美回忆: 确定性完美回忆 vs delta_forget=0.20 随机丢失 t-1 期自身动作（近似仿真）",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "0.2",
+      "param_channel_changed": true,
+      "observable_delta": 0.3794399999999999,
+      "diagnostic_delta": 0.0025488281249999023,
+      "wired": true
+    },
+    "C1": {
+      "suite": "suite_c",
+      "param": "a4_on",
+      "semantics": "原生复合行动 a4: 禁用强制单选互斥 vs 允许双线兼顾",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 0.8806499999999999,
+      "diagnostic_delta": 0.344329833984375,
+      "wired": true
+    },
+    "C2": {
+      "suite": "suite_c",
+      "param": "res_dim",
+      "semantics": "资源维度结构: 1D 通用标量预算 vs 2D 线性无关 (time,energy)",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 0.5463752525252525,
+      "diagnostic_delta": 0.005437757292981904,
+      "wired": true
+    },
+    "C3": {
+      "suite": "suite_c",
+      "param": "budget",
+      "semantics": "预算松紧度: 0.55*C_max vs 1.05*C_max",
+      "activation_context": {},
+      "low": "[11.88, 11.88]",
+      "high": "[22.68, 22.68]",
+      "param_channel_changed": true,
+      "observable_delta": 0.9421023368176379,
+      "diagnostic_delta": 0.33148884484415075,
+      "wired": true
+    },
+    "C4": {
+      "suite": "suite_c",
+      "param": "premium",
+      "semantics": "多线切换拥堵溢价: 线性成本 0% vs 复合行动溢价 27.5%",
+      "activation_context": {
+        "a4_on": 1.0
+      },
+      "low": "0.0",
+      "high": "0.275",
+      "param_channel_changed": true,
+      "observable_delta": 0.5751000000000001,
+      "diagnostic_delta": 0.019085242891151044,
+      "wired": true
+    },
+    "C5": {
+      "suite": "suite_c",
+      "param": "fatigue",
+      "semantics": "疲劳斜率: 静态成本 vs 连续高强度动作次期全维成本递增",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "0.35",
+      "param_channel_changed": true,
+      "observable_delta": 0.5438500000000001,
+      "diagnostic_delta": 0.04818010508733164,
+      "wired": true
+    },
+    "D1": {
+      "suite": "suite_d",
+      "param": "rho_vis",
+      "semantics": "联合发现相关性 rho_vis: Fréchet 负相关下界 vs 正相关上界（边缘 p1,p2 锁死）",
+      "activation_context": {},
+      "low": "-1.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 0.8313999999999999,
+      "diagnostic_delta": 0.006068638392857095,
+      "wired": true
+    },
+    "D2": {
+      "suite": "suite_d",
+      "param": "obs_confirm",
+      "semantics": "观察窗口可确认性: 未收到记为中性缺失 vs 记为对方沉默",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 1.1502,
+      "diagnostic_delta": 0.65814208984375,
+      "wired": true
+    },
+    "D3": {
+      "suite": "suite_d",
+      "param": "silence_bias",
+      "semantics": "沉默解码偏见: 中性归因 vs 定向解码为负向信号 0 并触发历史滞后惩罚",
+      "activation_context": {
+        "obs_confirm": 1.0
+      },
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 1.1009499999999999,
+      "diagnostic_delta": 0.6881942749023438,
+      "wired": true
+    },
+    "D4": {
+      "suite": "suite_d",
+      "param": "r_coupling",
+      "semantics": "旁观者 R 元数据耦合: R 与 M 独立发现 vs Fréchet 正相关上界",
+      "activation_context": {},
+      "low": "0.0",
+      "high": "1.0",
+      "param_channel_changed": true,
+      "observable_delta": 0.54385,
+      "diagnostic_delta": 0.0006975446428572063,
+      "wired": true
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "step": 1,
+  "device": "cuda",
+  "anchor_levels": {
+    "X1": 0.55,
+    "X2": 0.625,
+    "X3": 0.47500000000000003,
+    "X4": 0.075,
+    "X5": 0.65,
+    "X6": [
+      0.5,
+      0.0,
+      0.5
+    ],
+    "X7": 0.4,
+    "X8": 0.5,
+    "X9": 0.5,
+    "X10": 0.175,
+    "X11": 0.5,
+    "X12": 0.5,
+    "X13": 8.0,
+    "X14": 0.5,
+    "X15": 1
+  },
+  "knobs": {
+    "lock_gain": 1.0,
+    "mask_gain": 0.7,
+    "distraction_gain": 2.1970000000000005
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "knobs": {
+        "lock_gain": 1.0,
+        "mask_gain": 1.0,
+        "distraction_gain": 1.0
+      },
+      "metrics": {
+        "exploitability": 4.974830535359881e-05,
+        "lock_rate": 0.5150751830347478,
+        "disabled_mask": 0.8076923076923077,
+        "u_distract": 0.11454160090343411
+      },
+      "violations": {
+        "disabled_mask": [
+          0.8076923076923077,
+          0.2,
+          0.7
+        ],
+        "u_distract": [
+          0.11454160090343411,
+          0.2,
+          0.6
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "knobs": {
+        "lock_gain": 1.0,
+        "mask_gain": 0.7,
+        "distraction_gain": 1.3
+      },
+      "metrics": {
+        "exploitability": 4.9483702832864296e-05,
+        "lock_rate": 0.5150740229501785,
+        "disabled_mask": 0.42948717948717946,
+        "u_distract": 0.148904054810793
+      },
+      "violations": {
+        "u_distract": [
+          0.148904054810793,
+          0.2,
+          0.6
+        ]
+      }
+    },
+    {
+      "attempt": 3,
+      "knobs": {
+        "lock_gain": 1.0,
+        "mask_gain": 0.7,
+        "distraction_gain": 1.6900000000000002
+      },
+      "metrics": {
+        "exploitability": 4.808348641960336e-05,
+        "lock_rate": 0.5150767388920104,
+        "disabled_mask": 0.42948717948717946,
+        "u_distract": 0.19357472575261858
+      },
+      "violations": {
+        "u_distract": [
+          0.19357472575261858,
+          0.2,
+          0.6
+        ]
+      }
+    },
+    {
+      "attempt": 4,
+      "knobs": {
+        "lock_gain": 1.0,
+        "mask_gain": 0.7,
+        "distraction_gain": 2.1970000000000005
+      },
+      "metrics": {
+        "exploitability": 4.9031554873318894e-05,
+        "lock_rate": 0.5150789547074657,
+        "disabled_mask": 0.42948717948717946,
+        "u_distract": 0.25119830508035534
+      },
+      "violations": {}
+    }
+  ],
+  "final_metrics": {
+    "exploitability": 4.9031554873318894e-05,
+    "lock_rate": 0.5150789547074657,
+    "disabled_mask": 0.42948717948717946,
+    "u_distract": 0.25119830508035534
+  },
+  "assertions": {
+    "exploitability": {
+      "value": 4.9031554873318894e-05,
+      "band": [
+        0.0,
+        0.0001
+      ],
+      "passed": true
+    },
+    "lock_rate": {
+      "value": 0.5150789547074657,
+      "band": [
+        0.25,
+        0.75
+      ],
+      "passed": true
+    },
+    "disabled_mask": {
+      "value": 0.42948717948717946,
+      "band": [
+        0.2,
+        0.7
+      ],
+      "passed": true
+    },
+    "u_distract": {
+      "value": 0.25119830508035534,
+      "band": [
+        0.2,
+        0.6
+      ],
+      "passed": true
+    }
+  },
+  "cfr_iterations": 340,
+  "A_utilities_4d": [
+    0.999999999999865,
+    0.38242454733312914,
+    0.7199694667104612,
+    0.0
+  ],
+  "theory_fidelity": {
+    "Q": 0.6500000000000001,
+    "A_skew": 0.12515596827166336,
+    "Q_target": 0.65,
+    "A_target": 0.4
+  },
+  "matrix_count": 36,
+  "tree": {
+    "nodes": 30161,
+    "terminals": 20736,
+    "decision_nodes": 1885,
+    "chance_nodes": 7540,
+    "infosets": 1885,
+    "perfect_recall": true,
+    "window_infosets": 4
+  },
+  "channel_compose_crosscheck": [
+    {
+      "d_action": 0,
+      "crn_endpoint": 1.0,
+      "channel_compose": [
+        0.4976008289463473,
+        0.41232612391156276,
+        0.09007304714209008
+      ],
+      "vectorized": [
+        0.4976008289463473,
+        0.41232612391156276,
+        0.09007304714209008
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "d_action": 1,
+      "crn_endpoint": 1.0,
+      "channel_compose": [
+        0.12905153685514287,
+        0.17566714509609604,
+        0.6952813180487614
+      ],
+      "vectorized": [
+        0.1290515368551429,
+        0.17566714509609604,
+        0.6952813180487611
+      ],
+      "max_abs_error": 2.220446049250313e-16
+    }
+  ],
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "legacy_n4_academic_gate": {
+    "STATUS": "FAILED",
+    "gate": "anchor_non_degenerate",
+    "checks": [
+      {
+        "name": "u_win",
+        "value": 0.999999999999865,
+        "band": [
+          0.3,
+          0.7
+        ],
+        "passed": false,
+        "distance_to_band": 0.29999999999986504
+      },
+      {
+        "name": "u_distract",
+        "value": 0.0,
+        "band": [
+          0.15,
+          0.55
+        ],
+        "passed": false,
+        "distance_to_band": 0.15
+      },
+      {
+        "name": "lock_rate",
+        "value": 0.5150789547074657,
+        "band": [
+          0.25,
+          0.75
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "disabled_mask",
+        "value": 0.42948717948717946,
+        "band": [
+          0.25,
+          0.7
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "exploitability",
+        "value": 4.9031554873318894e-05,
+        "band": [
+          null,
+          0.0001
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      }
+    ],
+    "diagnostics": {
+      "failed_checks": [
+        {
+          "name": "u_win",
+          "value": 0.999999999999865,
+          "band": [
+            0.3,
+            0.7
+          ],
+          "passed": false,
+          "distance_to_band": 0.29999999999986504
+        },
+        {
+          "name": "u_distract",
+          "value": 0.0,
+          "band": [
+            0.15,
+            0.55
+          ],
+          "passed": false,
+          "distance_to_band": 0.15
+        }
+      ],
+      "hint": "u_win 越界：排查 A 与 R_k 在预算/成本/信号产出/平局结算上的优势不对称；u_distract 越界：排查 D 响应是否仍为严格劣策略，需给 D 真实经济激励（资源回血/保底收益/无视惩罚）"
+    }
+  },
+  "calibration_transfer": "达标后的锚点阈值(knobs)作为场景标定参数传导到 Step2/Step3/Step4，保证诊断与主实验使用同一套物理阈值；阈值只调整合法掩码松紧与注意力分流标度，不触碰 36 张理论转移矩阵的任何矩阵元素。",
+  "reduced_form_note": "4 人 x 4 期完整叉积无法由 CPU 全树编译器枚举；采用精确简约型 EFG：4 维效用/4 名参与者/36 张三层矩阵完整保留，M/R/D 行为核折叠进精确机会律，A 为 CFR+ 策略玩家。"
+}

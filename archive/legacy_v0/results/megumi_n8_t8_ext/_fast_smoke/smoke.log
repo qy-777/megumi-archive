@@ -1,0 +1,3 @@
+anchor 0 {'u_win': 0.42741, 'u_res': 0.30866, 'u_stab': 0.7403, 'u_distract': 0.26504, 'contact_rate': 0.84803, 'simultaneous_collision_rate': 0.00556, 'miscoordination_rate': 0.37522, 'policy_entropy_mean': 0.52022, 'fuse_trigger_rate': 0.35658, 'mask_rate': 0.64705, 'lock_rate': 0.36297, 'exit_rate': 0.0, 'contact_only': 0.05, 'full_content': 0.80567, 'wrong_source': 0.03222, 'honest_rate': 0.63385, 'flow_value': 0.23763, 'cvar_u_win': 0.21005, 'cvar_u_res': 0.13211, 'cvar_u_stab': 0.63118, 'cvar_u_distract': 0.01285, 'mc_se': 0.00059, 'nr_drop': 0.98099} {}
+local [0.00640518 0.02571432 0.00504461 0.03306913]
+stress [0.01929877 0.02533762 0.00940585 0.03285836]

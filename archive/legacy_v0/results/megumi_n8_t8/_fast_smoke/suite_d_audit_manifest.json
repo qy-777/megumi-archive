@@ -1,0 +1,364 @@
+{
+  "STATUS": "PASS",
+  "design_matrix_X": [
+    [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      -1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "alias_check": {
+    "pairs": [
+      "D1*D2",
+      "D1*D3",
+      "D1*D4",
+      "D2*D3",
+      "D2*D4",
+      "D3*D4"
+    ],
+    "inner_products": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "max_abs": 0.0,
+    "resolution_iv_or_better": true,
+    "nonzero": []
+  },
+  "alias_gate": {
+    "STATUS": "PASS",
+    "gate": "resolution_iv_v",
+    "max_abs_inner_product": 0.0,
+    "diagnostics": {
+      "nonzero": []
+    }
+  },
+  "n_rows": 16,
+  "n_csv_rows": 160,
+  "per_batch": [
+    {
+      "chunk": 0,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "C": 80,
+      "L": 131072,
+      "iterations": 4,
+      "mc_standard_error": 0.0014873924308560253,
+      "mc_standard_error_detail": {
+        "max": 0.0014873924308560253,
+        "per_run_max": [
+          0.0014546359591239319,
+          0.0014873924308560253,
+          0.0014250360693538724,
+          0.0014272057007183876,
+          0.0013950264360223976,
+          0.0014763604215809892,
+          0.0014710491957925162,
+          0.0014753976209503073
+        ],
+        "n_per_run": [
+          16296,
+          16260,
+          16506,
+          16254,
+          16611,
+          16276,
+          16404,
+          16465
+        ],
+        "trajectories": 131072,
+        "definition": "std(trajectory utility within row)/sqrt(n_row)"
+      },
+      "exploitability_estimate": 0.0725053724116083,
+      "n_infosets_visited": 897,
+      "normalized_regret_drop": 0.9132022494190508,
+      "normalized_regret_first": 0.004043177872285463,
+      "normalized_regret_last": 0.00035093874451304645,
+      "peak_memory_bytes": 2911217664
+    },
+    {
+      "chunk": 1,
+      "rows": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "C": 80,
+      "L": 131072,
+      "iterations": 4,
+      "mc_standard_error": 0.0014808560901820728,
+      "mc_standard_error_detail": {
+        "max": 0.0014808560901820728,
+        "per_run_max": [
+          0.0013962329511752474,
+          0.001449315436279491,
+          0.0014415459400961934,
+          0.001475177680941307,
+          0.0014808560901820728,
+          0.0014248673932447887,
+          0.0013800302833220683,
+          0.0014670933774694362
+        ],
+        "n_per_run": [
+          16343,
+          16489,
+          16252,
+          16188,
+          16394,
+          16448,
+          16400,
+          16558
+        ],
+        "trajectories": 131072,
+        "definition": "std(trajectory utility within row)/sqrt(n_row)"
+      },
+      "exploitability_estimate": 0.06600959985519582,
+      "n_infosets_visited": 897,
+      "normalized_regret_drop": 0.9118929856071362,
+      "normalized_regret_first": 0.0035415637764498915,
+      "normalized_regret_last": 0.00031203661062491567,
+      "peak_memory_bytes": 2911217664
+    }
+  ],
+  "max_mc_standard_error": 0.0014873924308560253,
+  "max_exploitability_estimate": 0.0725053724116083,
+  "max_batch_gpu_peak_bytes": 2911217664,
+  "factors": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+  ],
+  "factor_levels": {
+    "D1": [
+      "-1.0",
+      "1.0"
+    ],
+    "D2": [
+      "0.0",
+      "1.0"
+    ],
+    "D3": [
+      "0.0",
+      "1.0"
+    ],
+    "D4": [
+      "0.0",
+      "1.0"
+    ]
+  },
+  "interactions": [
+    "D2*D3",
+    "D1*D4"
+  ],
+  "iterations": 4,
+  "trajectories": 65536,
+  "ensembles": 10,
+  "device": "cuda",
+  "factor_param_mapping": {
+    "D1": "rho_vis",
+    "D2": "obs_confirm",
+    "D3": "silence_bias",
+    "D4": "r_coupling"
+  },
+  "factor_semantics": {
+    "D1": "联合发现相关性 rho_vis: Fréchet 负相关下界 vs 正相关上界（边缘 p1,p2 锁死）",
+    "D2": "观察窗口可确认性: 未收到记为中性缺失 vs 记为对方沉默",
+    "D3": "沉默解码偏见: 中性归因 vs 定向解码为负向信号 0 并触发历史滞后惩罚",
+    "D4": "旁观者 R 元数据耦合: R 与 M 独立发现 vs Fréchet 正相关上界"
+  },
+  "train_trajectories_per_iteration": 8192,
+  "min_normalized_regret_drop": 0.9118929856071362,
+  "suite": "suite_d",
+  "master_seed": 20261215,
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "phase2_u_stab_band": [
+      0.55,
+      0.85
+    ],
+    "phase2_normalized_regret_drop_min": 0.85,
+    "phase2_min_solve_iterations": 120,
+    "phase2_min_anchor_iterations": 160,
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "engine_and_script_sha256": {
+    "core/channel.py": "eed4c7af804d2f978c8c16dfd57facf15dc2c07e71d694bf5cd5b7398b4d99a6",
+    "core/efg_compiler.py": "be3aea1394252f76bf4bf905082186a38957a466d9039796b4376578734a1bdb",
+    "solvers/batched_cfr.py": "9faa1d0fd312c1b9e3adc0134c23e498d2474e00fea155c9b447d8f68e421782",
+    "experiments/orthogonal.py": "93bddd10bb8b8f739ba4b780789691710b1cf738984e698e2480c20e19bf34ce",
+    "scenarios/megumi_n4_t4.py": "39d569e8fa6bee23cff9bdae16a6edf8d49d5e3095964186860d45821d49df14",
+    "experiments/run_megumi_l32.py": "17b126cc86f523149898c78998c708ce741638cfa0e410fd0b6db6f3acc6a982",
+    "experiments/_academic_gates.py": "8237e41899f37be87cab88bf3ff013abb27fd8dfd88c0eabde5f0232dc5fd62c",
+    "experiments/_suite_common.py": "93a8f65a89f64de194c7a1195c94060399f00d067d6d17bad5f648cb8df4aa56",
+    "solvers/mccfr_trajectory.py": "43be897fbb813456ec4813d3c4b66beec1851a8c864a8210adbea2e66706f8cf",
+    "experiments/n8_trajectory_env.py": "7816e8b6b8c23c35dc83dcd7e67610b045d0dbc697e345048c78797756560b0c",
+    "experiments/run_megumi_n8_t8.py": "fa13dbe49d7ab21c36a8a7d98302de6ab4c71f7d5972d72594d2d540a61b0f1e"
+  }
+}

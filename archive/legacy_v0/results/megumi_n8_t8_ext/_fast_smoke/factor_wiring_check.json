@@ -1,0 +1,254 @@
+{
+  "content_vis": {
+    "levels": [
+      0,
+      0.9
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0000001192092896,
+      0.9209434390068054,
+      18.0
+    ],
+    "wired": true
+  },
+  "meta_fp": {
+    "levels": [
+      0,
+      0.25
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.375,
+      12.0
+    ],
+    "wired": true
+  },
+  "M_src_attr": {
+    "levels": [
+      0,
+      0.3
+    ],
+    "context": {
+      "content_vis": 0.9
+    },
+    "changed": true,
+    "delta": [
+      0.6867600679397583,
+      0.5693845748901367,
+      0.0
+    ],
+    "wired": true
+  },
+  "asym_vis_A": {
+    "levels": [
+      -0.2,
+      0.2
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.4389016032218933,
+      20.0
+    ],
+    "wired": true
+  },
+  "asym_budget_A": {
+    "levels": [
+      -0.25,
+      0.25
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.3750000298023224,
+      20.0
+    ],
+    "wired": true
+  },
+  "prior_bias_A": {
+    "levels": [
+      0.2,
+      0.5
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.24020424485206604,
+      0.2012927532196045,
+      0.0
+    ],
+    "wired": true
+  },
+  "R_kernel": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "content_vis": 0.9
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.444444477558136,
+      20.0
+    ],
+    "wired": true
+  },
+  "M_kernel": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "content_vis": 0.9
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.5117678642272949,
+      12.0
+    ],
+    "wired": true
+  },
+  "Q": {
+    "levels": [
+      0.5,
+      0.85
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.6496267318725586,
+      16.0
+    ],
+    "wired": true
+  },
+  "alpha": {
+    "levels": [
+      [
+        0.7,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.7
+      ]
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.6666667461395264,
+      16.0
+    ],
+    "wired": true
+  },
+  "crowd_coef": {
+    "levels": [
+      0.1,
+      0.6
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.4444444477558136,
+      20.0
+    ],
+    "wired": true
+  },
+  "hysteresis": {
+    "levels": [
+      0.08,
+      0.4
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.444444477558136,
+      20.0
+    ],
+    "wired": true
+  },
+  "skew_dir": {
+    "levels": [
+      -0.6,
+      0.6
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.8718488216400146,
+      20.0
+    ],
+    "wired": true
+  },
+  "prior_stickiness": {
+    "levels": [
+      0.1,
+      0.75
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.444444477558136,
+      20.0
+    ],
+    "wired": true
+  },
+  "asym_hyst_ratio": {
+    "levels": [
+      1.0,
+      5.0
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.444444477558136,
+      20.0
+    ],
+    "wired": true
+  },
+  "vis_asymmetry": {
+    "levels": [
+      -0.3,
+      0.3
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.8458874821662903,
+      22.0
+    ],
+    "wired": true
+  },
+  "fuse_threshold": {
+    "levels": [
+      0.6,
+      0.74
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.03696000576019287,
+      0.0
+    ],
+    "wired": true
+  }
+}

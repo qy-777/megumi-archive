@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "parameters": {
+    "pure_channel_mediation": 1,
+    "content_vis": 0.95,
+    "meta_fp": 0.05,
+    "M_src_attr": 0.04,
+    "asym_vis_A": 0.08,
+    "asym_budget_A": 0.0,
+    "prior_bias_A": 0.44,
+    "R_kernel": 1,
+    "M_kernel": 1,
+    "Q": 0.65,
+    "alpha": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "crowd_coef": 0.35,
+    "hysteresis": 0.175,
+    "skew_dir": 0.0,
+    "prior_stickiness": 0.2,
+    "asym_hyst_ratio": 2.0,
+    "vis_asymmetry": 0.0,
+    "fuse_threshold": 0.74,
+    "fuse_penalty": 0.6,
+    "timing": "T0_simultaneous",
+    "gamma": 1.0,
+    "flow": 0.0,
+    "absorbing_exit": 0,
+    "preference": 0,
+    "response_bonus": 0.1,
+    "budget": 12.0
+  },
+  "seed": 20261215,
+  "matrix_seed": 20261222,
+  "discount": 0.9,
+  "iterations": 160,
+  "train": 8192,
+  "evaluation": 65536,
+  "ensemble_size": 10,
+  "policy_max_diff": 0.0,
+  "metrics": [
+    "u_win",
+    "u_res",
+    "u_stab",
+    "u_distract"
+  ],
+  "anchor": [
+    0.4281069224836074,
+    0.30697851610872817,
+    0.7393709841389864,
+    0.2650132179260254
+  ],
+  "oracle": [
+    0.4281069224836074,
+    0.30697851610872817,
+    0.7393709841389864,
+    0.2650132179260254
+  ],
+  "absolute_error": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mc_se": [
+    0.0005117020760159711,
+    0.00035513402339500875,
+    0.00020766630633231283,
+    0.000593815738956326
+  ]
+}

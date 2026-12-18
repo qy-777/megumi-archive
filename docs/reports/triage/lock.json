@@ -1,0 +1,287 @@
+{
+  "calibration": {
+    "ask_short/ask_short": {
+      "calls": 110,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 72911,
+      "ms": 77864,
+      "output": 2872,
+      "pull": 30,
+      "tokens": 75783
+    },
+    "ask_short/ask_tag": {
+      "calls": 111,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 73551,
+      "ms": 80261,
+      "output": 2884,
+      "pull": 31,
+      "tokens": 76435
+    },
+    "ask_short/full": {
+      "calls": 84,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 66380,
+      "ms": 61516,
+      "output": 2560,
+      "pull": 4,
+      "tokens": 68940
+    },
+    "ask_short/short": {
+      "calls": 84,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 48239,
+      "ms": 61191,
+      "output": 2557,
+      "pull": 4,
+      "tokens": 50796
+    },
+    "ask_short/tag": {
+      "calls": 84,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 48401,
+      "ms": 62906,
+      "output": 2557,
+      "pull": 4,
+      "tokens": 50958
+    },
+    "ask_tag/ask_short": {
+      "calls": 108,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 71025,
+      "ms": 75842,
+      "output": 2848,
+      "pull": 28,
+      "tokens": 73873
+    },
+    "ask_tag/ask_tag": {
+      "calls": 109,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 71665,
+      "ms": 78239,
+      "output": 2860,
+      "pull": 29,
+      "tokens": 74525
+    },
+    "ask_tag/full": {
+      "calls": 82,
+      "correct": 10,
+      "error": 5,
+      "hold": 25,
+      "input": 64494,
+      "ms": 59494,
+      "output": 2536,
+      "pull": 2,
+      "tokens": 67030
+    },
+    "ask_tag/short": {
+      "calls": 82,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 46353,
+      "ms": 59169,
+      "output": 2533,
+      "pull": 2,
+      "tokens": 48886
+    },
+    "ask_tag/tag": {
+      "calls": 82,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 46515,
+      "ms": 60884,
+      "output": 2533,
+      "pull": 2,
+      "tokens": 49048
+    },
+    "full/ask_short": {
+      "calls": 106,
+      "correct": 9,
+      "error": 5,
+      "hold": 26,
+      "input": 78562,
+      "ms": 74749,
+      "output": 2820,
+      "pull": 26,
+      "tokens": 81382
+    },
+    "full/ask_tag": {
+      "calls": 107,
+      "correct": 9,
+      "error": 5,
+      "hold": 26,
+      "input": 79202,
+      "ms": 77146,
+      "output": 2832,
+      "pull": 27,
+      "tokens": 82034
+    },
+    "full/full": {
+      "calls": 80,
+      "correct": 9,
+      "error": 5,
+      "hold": 26,
+      "input": 72031,
+      "ms": 58401,
+      "output": 2508,
+      "pull": 0,
+      "tokens": 74539
+    },
+    "full/short": {
+      "calls": 80,
+      "correct": 8,
+      "error": 4,
+      "hold": 28,
+      "input": 53890,
+      "ms": 58076,
+      "output": 2505,
+      "pull": 0,
+      "tokens": 56395
+    },
+    "full/tag": {
+      "calls": 80,
+      "correct": 8,
+      "error": 4,
+      "hold": 28,
+      "input": 54052,
+      "ms": 59791,
+      "output": 2505,
+      "pull": 0,
+      "tokens": 56557
+    },
+    "short/ask_short": {
+      "calls": 106,
+      "correct": 8,
+      "error": 3,
+      "hold": 29,
+      "input": 69364,
+      "ms": 74010,
+      "output": 2804,
+      "pull": 26,
+      "tokens": 72168
+    },
+    "short/ask_tag": {
+      "calls": 107,
+      "correct": 8,
+      "error": 3,
+      "hold": 29,
+      "input": 70004,
+      "ms": 76407,
+      "output": 2816,
+      "pull": 27,
+      "tokens": 72820
+    },
+    "short/full": {
+      "calls": 80,
+      "correct": 8,
+      "error": 3,
+      "hold": 29,
+      "input": 62833,
+      "ms": 57662,
+      "output": 2492,
+      "pull": 0,
+      "tokens": 65325
+    },
+    "short/short": {
+      "calls": 80,
+      "correct": 7,
+      "error": 2,
+      "hold": 31,
+      "input": 44692,
+      "ms": 57337,
+      "output": 2489,
+      "pull": 0,
+      "tokens": 47181
+    },
+    "short/tag": {
+      "calls": 80,
+      "correct": 7,
+      "error": 2,
+      "hold": 31,
+      "input": 44854,
+      "ms": 59052,
+      "output": 2489,
+      "pull": 0,
+      "tokens": 47343
+    },
+    "tag/ask_short": {
+      "calls": 106,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 69429,
+      "ms": 74556,
+      "output": 2816,
+      "pull": 26,
+      "tokens": 72245
+    },
+    "tag/ask_tag": {
+      "calls": 107,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 70069,
+      "ms": 76953,
+      "output": 2828,
+      "pull": 27,
+      "tokens": 72897
+    },
+    "tag/full": {
+      "calls": 80,
+      "correct": 9,
+      "error": 4,
+      "hold": 27,
+      "input": 62898,
+      "ms": 58208,
+      "output": 2504,
+      "pull": 0,
+      "tokens": 65402
+    },
+    "tag/short": {
+      "calls": 80,
+      "correct": 8,
+      "error": 3,
+      "hold": 29,
+      "input": 44757,
+      "ms": 57883,
+      "output": 2501,
+      "pull": 0,
+      "tokens": 47258
+    },
+    "tag/tag": {
+      "calls": 80,
+      "correct": 8,
+      "error": 3,
+      "hold": 29,
+      "input": 44919,
+      "ms": 59598,
+      "output": 2501,
+      "pull": 0,
+      "tokens": 47420
+    }
+  },
+  "hashes": {
+    "cal.csv": "e73544e2e7893cb52b6fc65449e7484efdf12aa971ac8b9c89352f8e616e1b75",
+    "collect.py": "941c7dc0b98bde33f0232e0da5695cbef9df415091511018fe6a3d82df9bc31f",
+    "sample.py": "4197c405c80b0372785fd32b8842ef7ca5186fa93e299f8b15629697f97f8a46",
+    "simulate.py": "9e42a75519145175d4cd1dbc3774b3949584ba9a3bde11fca36958cea1a28671"
+  },
+  "rule": "ask_tag/short",
+  "static": "ask_tag/ask_tag"
+}

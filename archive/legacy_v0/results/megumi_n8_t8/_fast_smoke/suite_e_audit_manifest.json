@@ -1,0 +1,186 @@
+{
+  "STATUS": "PASS",
+  "suite": "suite_e_reduction",
+  "device": "cuda",
+  "grid": {
+    "N": [
+      8,
+      16,
+      24
+    ],
+    "T": [
+      8,
+      16,
+      24
+    ]
+  },
+  "n_rows": 45,
+  "reductions": [
+    "none",
+    "drop_D",
+    "merge_stats",
+    "compress_Z",
+    "all"
+  ],
+  "semantics": {
+    "none": "完整模型（对照）",
+    "drop_D": "约简①：删除旁观者 D 的广播/接收路径",
+    "merge_stats": "约简②：合并同类主体统计量（逐人信号 -> 组均值）",
+    "compress_Z": "约简③：有限维状态压缩 Z_t（B/H/S/M = 2/2/1/2）",
+    "all": "约简①②③同时开启"
+  },
+  "iterations": 8,
+  "eval_trajectories": 4096,
+  "train_trajectories": 1024,
+  "master_seed": 20261215,
+  "pareto": [
+    {
+      "N": 8,
+      "T": 24,
+      "reduction": "drop_D",
+      "kl": 0.054809914315105734,
+      "utility_bias": 0.0031734146207800834,
+      "score_bias": 0.002676775958013966,
+      "gpu_speedup": 1.012919538382539,
+      "simulate_ms": 82.2243000002345,
+      "full_simulate_ms": 83.28660000006494,
+      "policy_iterations": 8,
+      "eval_trajectories": 4096,
+      "infoset_code_space": 51840,
+      "u_win": 0.3333562055970264,
+      "u_res": 2.6448567708333236e-05,
+      "u_stab": 0.6085425211588503,
+      "u_distract": 0.10902828640408009
+    },
+    {
+      "N": 8,
+      "T": 24,
+      "reduction": "merge_stats",
+      "kl": 13.884117731826109,
+      "utility_bias": 0.003151304046297158,
+      "score_bias": -0.001942108663554154,
+      "gpu_speedup": 0.8797616972716337,
+      "simulate_ms": 94.66950000023644,
+      "full_simulate_ms": 83.28660000006494,
+      "policy_iterations": 8,
+      "eval_trajectories": 4096,
+      "infoset_code_space": 51840,
+      "u_win": 0.3333333333333257,
+      "u_res": 2.8483072916666542e-05,
+      "u_stab": 0.5869291585286437,
+      "u_distract": 0.10576460096571212
+    },
+    {
+      "N": 8,
+      "T": 24,
+      "reduction": "compress_Z",
+      "kl": 1.67025556856023,
+      "utility_bias": 0.057612365010422675,
+      "score_bias": -0.013800483520620854,
+      "gpu_speedup": 1.0385613922234809,
+      "simulate_ms": 80.19419999982347,
+      "full_simulate_ms": 83.28660000006494,
+      "policy_iterations": 8,
+      "eval_trajectories": 4096,
+      "infoset_code_space": 2880,
+      "u_win": 0.33324380274722315,
+      "u_res": 0.00417785644531249,
+      "u_stab": 0.5634440917968737,
+      "u_distract": 0.30265808105468855
+    },
+    {
+      "N": 16,
+      "T": 16,
+      "reduction": "merge_stats",
+      "kl": 11.681175596461156,
+      "utility_bias": 0.0024615151296773913,
+      "score_bias": -0.000672009528475126,
+      "gpu_speedup": 0.8695899292311194,
+      "simulate_ms": 97.29539999898407,
+      "full_simulate_ms": 84.60709999963001,
+      "policy_iterations": 8,
+      "eval_trajectories": 4096,
+      "infoset_code_space": 34560,
+      "u_win": 0.3333333333333257,
+      "u_res": 0.010851033528645825,
+      "u_stab": 0.5859628906250004,
+      "u_distract": 0.14484405517578117
+    },
+    {
+      "N": 24,
+      "T": 8,
+      "reduction": "drop_D",
+      "kl": 0.10818564638436826,
+      "utility_bias": 0.004175587978326706,
+      "score_bias": 0.00041374616614575643,
+      "gpu_speedup": 1.0230033936034455,
+      "simulate_ms": 62.382100000832,
+      "full_simulate_ms": 63.817100000960636,
+      "policy_iterations": 8,
+      "eval_trajectories": 4096,
+      "infoset_code_space": 17280,
+      "u_win": 0.3343256179714435,
+      "u_res": 0.3127309163411447,
+      "u_stab": 0.6251707356770796,
+      "u_distract": 0.6074015299479166
+    }
+  ],
+  "gpu_cpu_speedup_reference": 0.5764624761821379,
+  "max_kl": 16.062042546183342,
+  "max_utility_bias": 0.057612365010422675,
+  "max_gpu_speedup": 1.0385613922234809,
+  "runtime_s": 29.681783437728882,
+  "gpu_peak_bytes": 2911217664,
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "phase2_u_stab_band": [
+      0.55,
+      0.85
+    ],
+    "phase2_normalized_regret_drop_min": 0.85,
+    "phase2_min_solve_iterations": 120,
+    "phase2_min_anchor_iterations": 160,
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "engine_and_script_sha256": {
+    "core/channel.py": "eed4c7af804d2f978c8c16dfd57facf15dc2c07e71d694bf5cd5b7398b4d99a6",
+    "core/efg_compiler.py": "be3aea1394252f76bf4bf905082186a38957a466d9039796b4376578734a1bdb",
+    "solvers/batched_cfr.py": "9faa1d0fd312c1b9e3adc0134c23e498d2474e00fea155c9b447d8f68e421782",
+    "experiments/orthogonal.py": "93bddd10bb8b8f739ba4b780789691710b1cf738984e698e2480c20e19bf34ce",
+    "scenarios/megumi_n4_t4.py": "39d569e8fa6bee23cff9bdae16a6edf8d49d5e3095964186860d45821d49df14",
+    "experiments/run_megumi_l32.py": "17b126cc86f523149898c78998c708ce741638cfa0e410fd0b6db6f3acc6a982",
+    "experiments/_academic_gates.py": "8237e41899f37be87cab88bf3ff013abb27fd8dfd88c0eabde5f0232dc5fd62c",
+    "experiments/_suite_common.py": "93a8f65a89f64de194c7a1195c94060399f00d067d6d17bad5f648cb8df4aa56",
+    "solvers/mccfr_trajectory.py": "43be897fbb813456ec4813d3c4b66beec1851a8c864a8210adbea2e66706f8cf",
+    "experiments/run_suite_e_reduction.py": "31a553fcf330d30eb252a01f632436e1316c9e36e85ca17aafaacebaa5011398"
+  }
+}

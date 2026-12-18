@@ -1,0 +1,3 @@
+|u_merit_promo|u_res|u_trust|u_escalation|u_conceal|simultaneous_collision_rate|miscoordination_rate|policy_entropy_mean|fuse_trigger_rate|mask_rate|lock_rate|exit_rate|contact_only|full_content|wrong_source|honest_rate|flow_value|cvar_u_merit_promo|cvar_u_res|cvar_u_trust|cvar_u_escalation|mc_se|nr_drop|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|0.577215|0.411398|0.682233|0.23683|0.412812|0.0613873|0.441833|0.556531|0.382172|0.314984|0.426031|0|0.0800327|0.407985|0.020386|0.284627|0.581518|0.444644|0.337034|0.603436|0.112809|0.000301859|0.990893|

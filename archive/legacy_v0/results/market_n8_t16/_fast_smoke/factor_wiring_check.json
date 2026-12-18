@@ -1,0 +1,194 @@
+{
+  "content_vis": {
+    "levels": [
+      0.0,
+      0.9
+    ],
+    "parameter": 0.8999999761581421,
+    "kernel": 0.0,
+    "outcome": 0.875,
+    "replay": 0.3439639210700989,
+    "key": 19.0,
+    "wired": true
+  },
+  "contact_meta_vis": {
+    "levels": [
+      0.2,
+      0.85
+    ],
+    "parameter": 0.6500000357627869,
+    "kernel": 0.0,
+    "outcome": 0.5,
+    "replay": 0.3136151432991028,
+    "key": 18.0,
+    "wired": true
+  },
+  "meta_fp": {
+    "levels": [
+      0.0,
+      0.25
+    ],
+    "parameter": 0.25,
+    "kernel": 0.0,
+    "outcome": 0.6875,
+    "replay": 0.2887513339519501,
+    "key": 19.0,
+    "wired": true
+  },
+  "M_src_attr": {
+    "levels": [
+      0.0,
+      0.3
+    ],
+    "parameter": 0.30000001192092896,
+    "kernel": 0.0,
+    "outcome": 0.375,
+    "replay": 0.19748294353485107,
+    "key": 18.0,
+    "wired": true
+  },
+  "channel_acc": {
+    "levels": [
+      0.55,
+      0.85
+    ],
+    "parameter": 0.0,
+    "kernel": 0.19070638716220856,
+    "outcome": 0.6875,
+    "replay": 0.26553875207901,
+    "key": 19.0,
+    "wired": true
+  },
+  "noise_skew": {
+    "levels": [
+      0.0,
+      0.25
+    ],
+    "parameter": 0.25,
+    "kernel": 0.10804837942123413,
+    "outcome": 0.625,
+    "replay": 0.25722816586494446,
+    "key": 19.0,
+    "wired": true
+  },
+  "joint_det_corr": {
+    "levels": [
+      -1,
+      1
+    ],
+    "parameter": 2.0,
+    "kernel": 0.0,
+    "outcome": 0.5,
+    "replay": 0.2877291440963745,
+    "key": 19.0,
+    "wired": true
+  },
+  "budget_level": {
+    "levels": [
+      0.55,
+      1.05
+    ],
+    "parameter": 0.4999999403953552,
+    "kernel": 0.0,
+    "outcome": 0.75,
+    "replay": 0.41232383251190186,
+    "key": 18.0,
+    "wired": true
+  },
+  "budget_2d_hard": {
+    "levels": [
+      0,
+      1
+    ],
+    "parameter": 1.0,
+    "kernel": 0.0,
+    "outcome": 0.5859375,
+    "replay": 0.39922356605529785,
+    "key": 18.0,
+    "wired": true
+  },
+  "audit_vis": {
+    "levels": [
+      0.2,
+      0.8
+    ],
+    "parameter": 0.6000000238418579,
+    "kernel": 0.0,
+    "outcome": 0.4375,
+    "replay": 0.18093037605285645,
+    "key": 0.0,
+    "wired": true
+  },
+  "fuse_penalty": {
+    "levels": [
+      0.15,
+      1.2
+    ],
+    "parameter": 1.0500000715255737,
+    "kernel": 0.0,
+    "outcome": 0.4781780242919922,
+    "replay": 0.4613426923751831,
+    "key": 0.0,
+    "wired": true
+  },
+  "silence_as_neg": {
+    "levels": [
+      0,
+      1
+    ],
+    "parameter": 1.0,
+    "kernel": 0.0,
+    "outcome": 0.9375,
+    "replay": 0.5629217624664307,
+    "key": 20.0,
+    "wired": true
+  },
+  "memory_window": {
+    "levels": [
+      1,
+      16
+    ],
+    "parameter": 15.0,
+    "kernel": 0.0,
+    "outcome": 0.6875,
+    "replay": 0.32307103276252747,
+    "key": 19.0,
+    "wired": true
+  },
+  "prior_stickiness": {
+    "levels": [
+      0.1,
+      0.75
+    ],
+    "parameter": 0.6499999761581421,
+    "kernel": 0.0,
+    "outcome": 1.0,
+    "replay": 0.45890384912490845,
+    "key": 19.0,
+    "wired": true
+  },
+  "action_timing": {
+    "levels": [
+      0,
+      1
+    ],
+    "parameter": 1.0,
+    "kernel": 0.0,
+    "outcome": 0.6875,
+    "replay": 0.3005084991455078,
+    "key": 19.0,
+    "wired": true
+  },
+  "open_exit": {
+    "levels": [
+      0,
+      1
+    ],
+    "parameter": 1.0,
+    "kernel": 0.0,
+    "outcome": 0.5,
+    "replay": 0.15978237986564636,
+    "key": 6.0,
+    "wired": true
+  }
+}

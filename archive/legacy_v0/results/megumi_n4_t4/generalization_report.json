@@ -1,0 +1,4841 @@
+{
+  "step": 4,
+  "protocol": "理论矩阵下 CFR+ 均衡策略 pi* 不做再训练，直接前向评估于两档未见过的 Dirichlet 分布偏移系综",
+  "tiers": {
+    "local": {
+      "band": [
+        0.005,
+        0.02
+      ],
+      "concentration": 45.0,
+      "purpose": "局部切空间稳健性"
+    },
+    "stress": {
+      "band": [
+        0.03,
+        0.08
+      ],
+      "concentration": 12.0,
+      "purpose": "中度分布偏移，真实性能衰减曲线"
+    }
+  },
+  "constraints": {
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ]
+  },
+  "n_out_of_sample_per_arm": 50,
+  "seed_step2_range": "10000..14375（与本步不重叠）",
+  "band_gates": {
+    "anchor__local": {
+      "STATUS": "PASS",
+      "gate": "oos_real_perturbation_band",
+      "arm": "anchor__local",
+      "target_band": [
+        0.005,
+        0.02
+      ],
+      "n": 50,
+      "fraction_in_band": 1.0,
+      "min_abs_dev_Q": 0.005166723968417775,
+      "median_abs_dev_Q": 0.012314443105849004,
+      "max_abs_dev_Q": 0.019723981790795153,
+      "n_below": 0,
+      "n_above": 0,
+      "max_abs_dev_Q_original_n4": 0.000378,
+      "diagnostics": {
+        "out_of_band_indices": [],
+        "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+      }
+    },
+    "anchor__stress": {
+      "STATUS": "PASS",
+      "gate": "oos_real_perturbation_band",
+      "arm": "anchor__stress",
+      "target_band": [
+        0.03,
+        0.08
+      ],
+      "n": 50,
+      "fraction_in_band": 1.0,
+      "min_abs_dev_Q": 0.030547038734624277,
+      "median_abs_dev_Q": 0.053106280005204676,
+      "max_abs_dev_Q": 0.07622842157779453,
+      "n_below": 0,
+      "n_above": 0,
+      "max_abs_dev_Q_original_n4": 0.000378,
+      "diagnostics": {
+        "out_of_band_indices": [],
+        "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+      }
+    },
+    "L02_orthogonal_corner__local": {
+      "STATUS": "PASS",
+      "gate": "oos_real_perturbation_band",
+      "arm": "L02_orthogonal_corner__local",
+      "target_band": [
+        0.005,
+        0.02
+      ],
+      "n": 50,
+      "fraction_in_band": 1.0,
+      "min_abs_dev_Q": 0.005350107011673266,
+      "median_abs_dev_Q": 0.013317406493657813,
+      "max_abs_dev_Q": 0.019811497627080232,
+      "n_below": 0,
+      "n_above": 0,
+      "max_abs_dev_Q_original_n4": 0.000378,
+      "diagnostics": {
+        "out_of_band_indices": [],
+        "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+      }
+    },
+    "L02_orthogonal_corner__stress": {
+      "STATUS": "PASS",
+      "gate": "oos_real_perturbation_band",
+      "arm": "L02_orthogonal_corner__stress",
+      "target_band": [
+        0.03,
+        0.08
+      ],
+      "n": 50,
+      "fraction_in_band": 1.0,
+      "min_abs_dev_Q": 0.030211975032822136,
+      "median_abs_dev_Q": 0.05761132383959683,
+      "max_abs_dev_Q": 0.0781869462792224,
+      "n_below": 0,
+      "n_above": 0,
+      "max_abs_dev_Q_original_n4": 0.000378,
+      "diagnostics": {
+        "out_of_band_indices": [],
+        "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+      }
+    }
+  },
+  "arms": [
+    {
+      "name": "anchor__local",
+      "tier": "local",
+      "band": [
+        0.005,
+        0.02
+      ],
+      "seed": 907919,
+      "concentration": 45.0,
+      "band_gate": {
+        "STATUS": "PASS",
+        "gate": "oos_real_perturbation_band",
+        "arm": "anchor__local",
+        "target_band": [
+          0.005,
+          0.02
+        ],
+        "n": 50,
+        "fraction_in_band": 1.0,
+        "min_abs_dev_Q": 0.005166723968417775,
+        "median_abs_dev_Q": 0.012314443105849004,
+        "max_abs_dev_Q": 0.019723981790795153,
+        "n_below": 0,
+        "n_above": 0,
+        "max_abs_dev_Q_original_n4": 0.000378,
+        "diagnostics": {
+          "out_of_band_indices": [],
+          "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+        }
+      },
+      "theoretical_Q": 0.6500000000000001,
+      "theoretical_A": 0.12515596827166336,
+      "theoretical_x": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "dev_Q_abs_range": [
+        0.005166723968417775,
+        0.019723981790795153
+      ],
+      "max_abs_dev_Q": 0.019723981790795153,
+      "max_abs_dev_A": 0.0007950540876543455,
+      "summary": {
+        "u_win": {
+          "baseline": 0.999999999999865,
+          "baseline_degenerate": false,
+          "oos_mean": 0.9999999999998651,
+          "oos_std": 4.957462887212655e-16,
+          "retention_mean": 1.0000000000000002,
+          "retention_ci95": [
+            1.0,
+            1.0000000000000004
+          ],
+          "absolute_deviation_mean": 4.063416270128073e-16,
+          "relative_bias_mean": 1.4432899320128985e-16,
+          "relative_bias_abs_mean": 4.0634162701286214e-16,
+          "oracle_adjusted_retention": 1.0000000000002227,
+          "oracle_mean": 0.9999999999996425
+        },
+        "u_res": {
+          "baseline": 0.38242454733312914,
+          "baseline_degenerate": false,
+          "oos_mean": 0.38243607456104295,
+          "oos_std": 0.0001327374138485176,
+          "retention_mean": 1.0000301424895295,
+          "retention_ci95": [
+            0.9999339328339706,
+            1.0001263521450883
+          ],
+          "absolute_deviation_mean": 0.0001241667641707067,
+          "relative_bias_mean": 3.0142489529444088e-05,
+          "relative_bias_abs_mean": 0.0003246830388807268,
+          "oracle_adjusted_retention": 0.9999994450292311,
+          "oracle_mean": 0.3824362878397097
+        },
+        "u_stab": {
+          "baseline": 0.7199694667104612,
+          "baseline_degenerate": false,
+          "oos_mean": 0.719999467590815,
+          "oos_std": 0.00030449977233830476,
+          "retention_mean": 1.00004166965648,
+          "retention_ci95": [
+            0.9999244382534448,
+            1.000158901059515
+          ],
+          "absolute_deviation_mean": 0.0002866263490431775,
+          "relative_bias_mean": 4.1669656479983754e-05,
+          "relative_bias_abs_mean": 0.0003981090341966482,
+          "oracle_adjusted_retention": 0.9999998438039781,
+          "oracle_mean": 0.7199995807836416
+        },
+        "u_distract": {
+          "baseline": 0.0,
+          "baseline_degenerate": true,
+          "oos_mean": 0.0,
+          "oos_std": 0.0,
+          "retention_mean": null,
+          "retention_ci95": null,
+          "absolute_deviation_mean": 0.0,
+          "relative_bias_mean": null,
+          "relative_bias_abs_mean": null,
+          "oracle_adjusted_retention": 0.0,
+          "oracle_mean": 0.0
+        }
+      },
+      "decay_curves": {
+        "u_win": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005166723968417775,
+              0.00807817553289325
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.006409171018743954,
+            "mean_retention": 1.0000000000000002,
+            "mean_oracle_adjusted": 1.0000000000001212
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00807817553289325,
+              0.010989627097368726
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.009768834384902225,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.000000000000128
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.010989627097368726,
+              0.013901078661844202
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.012643921649641964,
+            "mean_retention": 1.0000000000000002,
+            "mean_oracle_adjusted": 1.0000000000003362
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.013901078661844202,
+              0.016812530226319677
+            ],
+            "n": 15,
+            "mean_abs_dev_Q": 0.015307099301883276,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0000000000003786
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.016812530226319677,
+              0.019723981790795153
+            ],
+            "n": 4,
+            "mean_abs_dev_Q": 0.01849945338510342,
+            "mean_retention": 1.0000000000000007,
+            "mean_oracle_adjusted": 0.9999999999998654
+          }
+        ],
+        "u_res": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005166723968417775,
+              0.00807817553289325
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.006409171018743954,
+            "mean_retention": 1.000018827742184,
+            "mean_oracle_adjusted": 0.999999762794277
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00807817553289325,
+              0.010989627097368726
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.009768834384902225,
+            "mean_retention": 0.999984090548331,
+            "mean_oracle_adjusted": 1.0000005120990674
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.010989627097368726,
+              0.013901078661844202
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.012643921649641964,
+            "mean_retention": 1.0000909265577296,
+            "mean_oracle_adjusted": 0.9999982909966562
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.013901078661844202,
+              0.016812530226319677
+            ],
+            "n": 15,
+            "mean_abs_dev_Q": 0.015307099301883276,
+            "mean_retention": 1.000129750343873,
+            "mean_oracle_adjusted": 0.9999971888951305
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.016812530226319677,
+              0.019723981790795153
+            ],
+            "n": 4,
+            "mean_abs_dev_Q": 0.01849945338510342,
+            "mean_retention": 0.999668266870363,
+            "mean_oracle_adjusted": 1.0000068744326838
+          }
+        ],
+        "u_stab": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005166723968417775,
+              0.00807817553289325
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.006409171018743954,
+            "mean_retention": 1.0000240943666143,
+            "mean_oracle_adjusted": 0.9999999275375229
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00807817553289325,
+              0.010989627097368726
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.009768834384902225,
+            "mean_retention": 0.9999817013940678,
+            "mean_oracle_adjusted": 1.0000001701925152
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.010989627097368726,
+              0.013901078661844202
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.012643921649641964,
+            "mean_retention": 1.0001274195505543,
+            "mean_oracle_adjusted": 0.9999994414490937
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.013901078661844202,
+              0.016812530226319677
+            ],
+            "n": 15,
+            "mean_abs_dev_Q": 0.015307099301883276,
+            "mean_retention": 1.000156337850954,
+            "mean_oracle_adjusted": 0.9999991905352127
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.016812530226319677,
+              0.019723981790795153
+            ],
+            "n": 4,
+            "mean_abs_dev_Q": 0.01849945338510342,
+            "mean_retention": 0.9996167383814509,
+            "mean_oracle_adjusted": 1.000002131882972
+          }
+        ],
+        "u_distract": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005166723968417775,
+              0.00807817553289325
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.006409171018743954,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00807817553289325,
+              0.010989627097368726
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.009768834384902225,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.010989627097368726,
+              0.013901078661844202
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.012643921649641964,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.013901078661844202,
+              0.016812530226319677
+            ],
+            "n": 15,
+            "mean_abs_dev_Q": 0.015307099301883276,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.016812530226319677,
+              0.019723981790795153
+            ],
+            "n": 4,
+            "mean_abs_dev_Q": 0.01849945338510342,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          }
+        ]
+      },
+      "details": [
+        {
+          "ensemble": 0,
+          "dev_Q": 0.013616824174169317,
+          "dev_A": -0.00010239946097281849,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38260046525956287,
+          "u_stab": 0.7203800019301013,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999991765,
+          "oracle_u_res": 0.382604512903136,
+          "oracle_u_stab": 0.7203823566435229,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 1,
+          "dev_Q": 0.016112237356834314,
+          "dev_A": 0.0005007247931177738,
+          "u_win": 0.9999999999998641,
+          "u_res": 0.38262324569384554,
+          "u_stab": 0.7203433784410636,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999993432,
+          "oracle_u_res": 0.38262855154359593,
+          "oracle_u_stab": 0.7203459543319464,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 2,
+          "dev_Q": 0.007998342879924403,
+          "dev_A": 0.0002781365625609544,
+          "u_win": 0.9999999999998653,
+          "u_res": 0.38248260358583486,
+          "u_stab": 0.7201209833378348,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995611,
+          "oracle_u_res": 0.3824836007324163,
+          "oracle_u_stab": 0.7201217098469348,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 3,
+          "dev_Q": 0.010131405740525734,
+          "dev_A": -0.0001247201783240448,
+          "u_win": 0.9999999999998644,
+          "u_res": 0.3825728256502503,
+          "u_stab": 0.7202875599342888,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999993708,
+          "oracle_u_res": 0.38257653930575974,
+          "oracle_u_stab": 0.7202895571949075,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 4,
+          "dev_Q": -0.015872995149303848,
+          "dev_A": 0.0003787334370854156,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3823334133094322,
+          "u_stab": 0.7197117314517798,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3823321684188591,
+          "oracle_u_stab": 0.7197106817067067,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 5,
+          "dev_Q": -0.019723981790795153,
+          "dev_A": -0.0003488475843304861,
+          "u_win": 0.9999999999998654,
+          "u_res": 0.3823068198562103,
+          "u_stab": 0.7197207088375474,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38230443742380393,
+          "oracle_u_stab": 0.7197193588646188,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 6,
+          "dev_Q": 0.014833117555376418,
+          "dev_A": 0.0002549808642061946,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38256812794159245,
+          "u_stab": 0.7202996963969015,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992799,
+          "oracle_u_res": 0.38257123070699933,
+          "oracle_u_stab": 0.7203015610487469,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 7,
+          "dev_Q": -0.00617957310126771,
+          "dev_A": 2.2428950737479747e-05,
+          "u_win": 0.9999999999998656,
+          "u_res": 0.3823201015591631,
+          "u_stab": 0.7197212560792645,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823175609725859,
+          "oracle_u_stab": 0.7197197039218362,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 8,
+          "dev_Q": -0.005166723968417775,
+          "dev_A": -0.0003765685412493863,
+          "u_win": 0.9999999999998654,
+          "u_res": 0.382353680909339,
+          "u_stab": 0.7198167197548898,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823519304158679,
+          "oracle_u_stab": 0.7198157416403532,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 9,
+          "dev_Q": -0.018853580653665936,
+          "dev_A": -0.0004889841309855536,
+          "u_win": 0.9999999999998657,
+          "u_res": 0.38229465459746714,
+          "u_stab": 0.7196993443906136,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3822918769244785,
+          "oracle_u_stab": 0.7196977946868783,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 10,
+          "dev_Q": -0.007190396841695423,
+          "dev_A": -0.00014063233119188112,
+          "u_win": 0.9999999999998656,
+          "u_res": 0.38233344858482454,
+          "u_stab": 0.719755080413996,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.38233136308316096,
+          "oracle_u_stab": 0.7197537995289403,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 11,
+          "dev_Q": 0.008271399353047992,
+          "dev_A": 9.890318894351102e-05,
+          "u_win": 0.999999999999865,
+          "u_res": 0.38249365970043825,
+          "u_stab": 0.7201490228570209,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995293,
+          "oracle_u_res": 0.3824949260456111,
+          "oracle_u_stab": 0.7201499225316963,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 12,
+          "dev_Q": 0.014932716653139555,
+          "dev_A": 0.0007950540876543455,
+          "u_win": 0.9999999999998653,
+          "u_res": 0.38246727330535857,
+          "u_stab": 0.7200763955337683,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995808,
+          "oracle_u_res": 0.3824676882358477,
+          "oracle_u_stab": 0.720076740973747,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 13,
+          "dev_Q": -0.005339281692936182,
+          "dev_A": -0.0001114368139229216,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.38237010891584866,
+          "u_stab": 0.7198319631662189,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.38236897426096084,
+          "oracle_u_stab": 0.7198312150923225,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 14,
+          "dev_Q": -0.013644400334050122,
+          "dev_A": -0.0002631289451431873,
+          "u_win": 0.9999999999998653,
+          "u_res": 0.3823119223877515,
+          "u_stab": 0.7197071814624578,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3823095355632072,
+          "oracle_u_stab": 0.7197057184010007,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 15,
+          "dev_Q": -0.011079779330880446,
+          "dev_A": -0.0005806202248405945,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38234058645448343,
+          "u_stab": 0.7197642281819289,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823389687235865,
+          "oracle_u_stab": 0.7197631508592367,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 16,
+          "dev_Q": -0.01764092732263811,
+          "dev_A": -0.000285117627379497,
+          "u_win": 0.9999999999998657,
+          "u_res": 0.38228664357375675,
+          "u_stab": 0.7196396177108977,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38228379292508885,
+          "oracle_u_stab": 0.7196378032909712,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 17,
+          "dev_Q": -0.015102203333579922,
+          "dev_A": -0.0003751860325495321,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.38227880739799647,
+          "u_stab": 0.7196828387434286,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38227530734645865,
+          "oracle_u_stab": 0.7196809672415536,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 18,
+          "dev_Q": 0.011922134349813596,
+          "dev_A": -4.027996480390761e-05,
+          "u_win": 0.9999999999998649,
+          "u_res": 0.38256783658010673,
+          "u_stab": 0.720305730142591,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992811,
+          "oracle_u_res": 0.3825710519514284,
+          "oracle_u_stab": 0.7203076134294143,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 19,
+          "dev_Q": 0.01661441712784073,
+          "dev_A": 0.0004712793036774354,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3825655625377907,
+          "u_stab": 0.7203232743926169,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999991448,
+          "oracle_u_res": 0.38256814995727445,
+          "oracle_u_stab": 0.7203249756967365,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 20,
+          "dev_Q": 0.014367029768675543,
+          "dev_A": -0.0004463753351050398,
+          "u_win": 0.9999999999998641,
+          "u_res": 0.3826407864026722,
+          "u_stab": 0.7204899663876385,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.999999999998998,
+          "oracle_u_res": 0.38264580084016875,
+          "oracle_u_stab": 0.7204929658922119,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 21,
+          "dev_Q": -0.014717363121992788,
+          "dev_A": -0.00041909280115362546,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3822407642260631,
+          "u_stab": 0.7195195906897212,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.3822366840553233,
+          "oracle_u_stab": 0.7195169271344221,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 22,
+          "dev_Q": 0.01198064656067932,
+          "dev_A": -0.0003095474847199936,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38254455041869484,
+          "u_stab": 0.7202900194945694,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992337,
+          "oracle_u_res": 0.38254674955415047,
+          "oracle_u_stab": 0.7202915565502427,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 23,
+          "dev_Q": 0.011270470809826572,
+          "dev_A": 0.0001422708279357754,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38253826986186035,
+          "u_stab": 0.7202594458562861,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999993031,
+          "oracle_u_res": 0.382540449558888,
+          "oracle_u_stab": 0.7202608800280218,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 24,
+          "dev_Q": 0.010743651193530268,
+          "dev_A": 0.00016659854784983885,
+          "u_win": 0.999999999999865,
+          "u_res": 0.38251179008939334,
+          "u_stab": 0.7201830701381647,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999994285,
+          "oracle_u_res": 0.3825133955117055,
+          "oracle_u_stab": 0.7201841173306116,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 25,
+          "dev_Q": -0.015610758682458425,
+          "dev_A": -0.00019795643883353808,
+          "u_win": 0.9999999999998658,
+          "u_res": 0.38222044417064627,
+          "u_stab": 0.7195364067166794,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3822154233401502,
+          "oracle_u_stab": 0.719533573450756,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 26,
+          "dev_Q": -0.01777932377331448,
+          "dev_A": -0.0005778200122471544,
+          "u_win": 0.9999999999998656,
+          "u_res": 0.38230261973733515,
+          "u_stab": 0.719714449250317,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38230011826038646,
+          "oracle_u_stab": 0.7197130261817053,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 27,
+          "dev_Q": -0.00982071898436554,
+          "dev_A": 8.293364456399277e-05,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38234186818983057,
+          "u_stab": 0.7197785337174825,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823401800943924,
+          "oracle_u_stab": 0.7197775026839466,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 28,
+          "dev_Q": 0.005930049237157786,
+          "dev_A": 5.7587910109430096e-05,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.38249539826667134,
+          "u_stab": 0.7201529517065242,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995011,
+          "oracle_u_res": 0.38249674606637246,
+          "oracle_u_stab": 0.7201538554199616,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 29,
+          "dev_Q": 0.01063419261464471,
+          "dev_A": 0.00026279783552371483,
+          "u_win": 0.9999999999998644,
+          "u_res": 0.38254162192244534,
+          "u_stab": 0.720221241129112,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999994857,
+          "oracle_u_res": 0.38254447698775834,
+          "oracle_u_stab": 0.7202228443206642,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 30,
+          "dev_Q": 0.01507469241120829,
+          "dev_A": 1.335278036890264e-05,
+          "u_win": 0.9999999999998641,
+          "u_res": 0.3826122488840876,
+          "u_stab": 0.7203534143937911,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992581,
+          "oracle_u_res": 0.38261695998342554,
+          "oracle_u_stab": 0.7203558557220137,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 31,
+          "dev_Q": -0.01318031457768809,
+          "dev_A": 0.00010833756924902294,
+          "u_win": 0.9999999999998661,
+          "u_res": 0.3822412667553681,
+          "u_stab": 0.7195933398234688,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38223640383613267,
+          "oracle_u_stab": 0.719590661270255,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 32,
+          "dev_Q": -0.008377393922517684,
+          "dev_A": -0.0003316004283216156,
+          "u_win": 0.9999999999998657,
+          "u_res": 0.3823009501497748,
+          "u_stab": 0.7197086293297649,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38229772927463235,
+          "oracle_u_stab": 0.7197068252164196,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 33,
+          "dev_Q": -0.01330264497852951,
+          "dev_A": 0.000164373367689985,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38227732746889154,
+          "u_stab": 0.7196056013247923,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.38227426540461484,
+          "oracle_u_stab": 0.7196035462633643,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 34,
+          "dev_Q": -0.01011426115503744,
+          "dev_A": -0.0001960208479725445,
+          "u_win": 0.9999999999998657,
+          "u_res": 0.3822904847744749,
+          "u_stab": 0.7196362394176354,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.3822875618500514,
+          "oracle_u_stab": 0.7196343278322527,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 35,
+          "dev_Q": 0.014901178667165671,
+          "dev_A": 0.0002450880922347243,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3825768497341921,
+          "u_stab": 0.7203509422586227,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999991437,
+          "oracle_u_res": 0.38257984528236844,
+          "oracle_u_stab": 0.7203528816798104,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 36,
+          "dev_Q": 0.006449905801016231,
+          "dev_A": 0.0001888559797813827,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.3825039789149701,
+          "u_stab": 0.7201357256971203,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995872,
+          "oracle_u_res": 0.38250587817335047,
+          "oracle_u_stab": 0.720136737707443,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 37,
+          "dev_Q": 0.010563986970072436,
+          "dev_A": 0.0003865249900083523,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.38250993240177616,
+          "u_stab": 0.7201932492912162,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999994487,
+          "oracle_u_res": 0.3825115252570823,
+          "oracle_u_stab": 0.7201943678218398,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 38,
+          "dev_Q": 0.010386553554107558,
+          "dev_A": 2.3409582823069597e-05,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.38248812092059353,
+          "u_stab": 0.7201078106632783,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995852,
+          "oracle_u_res": 0.38248931373413986,
+          "oracle_u_stab": 0.7201085091308804,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 39,
+          "dev_Q": 0.01552110916834959,
+          "dev_A": 0.0002164632321614568,
+          "u_win": 0.9999999999998646,
+          "u_res": 0.38255604400155196,
+          "u_stab": 0.7202637280894105,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999993237,
+          "oracle_u_res": 0.3825588837436731,
+          "oracle_u_stab": 0.7202653438983454,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 40,
+          "dev_Q": -0.015426323361012795,
+          "dev_A": -0.0006838775854680762,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3822323830165508,
+          "u_stab": 0.7195284863635739,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.38222788213619485,
+          "oracle_u_stab": 0.7195257699135131,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 41,
+          "dev_Q": -0.0091158018166686,
+          "dev_A": -0.00012419784707290438,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.3823569336752386,
+          "u_stab": 0.7198095762085861,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38235564068148403,
+          "oracle_u_stab": 0.7198087505930493,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 42,
+          "dev_Q": -0.00871395375064743,
+          "dev_A": 9.008419156156244e-05,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3822908736749828,
+          "u_stab": 0.7196858122426562,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38228751726966964,
+          "oracle_u_stab": 0.719683940489988,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 43,
+          "dev_Q": -0.010352693563661308,
+          "dev_A": 0.00016650529188727559,
+          "u_win": 0.9999999999998654,
+          "u_res": 0.3823224968701175,
+          "u_stab": 0.7197147623456761,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38232040996938205,
+          "oracle_u_stab": 0.7197133774442435,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 44,
+          "dev_Q": 0.013793761729763987,
+          "dev_A": -0.00018356477321906928,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.3825919470356131,
+          "u_stab": 0.720378252949565,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999990736,
+          "oracle_u_res": 0.38259539727406666,
+          "oracle_u_stab": 0.7203803649839562,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 45,
+          "dev_Q": 0.007609470250240502,
+          "dev_A": 0.00035743733984808235,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.3825271144433531,
+          "u_stab": 0.7201940691611435,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999994985,
+          "oracle_u_res": 0.38252956086103734,
+          "oracle_u_stab": 0.7201954306120302,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 46,
+          "dev_Q": 0.016095344869777373,
+          "dev_A": 0.0002934368902367812,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3825611152333964,
+          "u_stab": 0.7202853911315148,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992157,
+          "oracle_u_res": 0.3825637998619539,
+          "oracle_u_stab": 0.7202869960821316,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 47,
+          "dev_Q": 0.005818795396039578,
+          "dev_A": 0.00015216609525683933,
+          "u_win": 0.9999999999998649,
+          "u_res": 0.3824992925351951,
+          "u_stab": 0.7201525759516969,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999995478,
+          "oracle_u_res": 0.38250093309708955,
+          "oracle_u_stab": 0.7201536036207898,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 48,
+          "dev_Q": 0.012648239651018689,
+          "dev_A": 0.0003189698095246718,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38257902658576104,
+          "u_stab": 0.7203282477974625,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999992214,
+          "oracle_u_res": 0.3825824118003804,
+          "oracle_u_stab": 0.7203302309293989,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 49,
+          "dev_Q": 0.014425002301533874,
+          "dev_A": 0.000410768959521135,
+          "u_win": 0.9999999999998642,
+          "u_res": 0.38263543988959126,
+          "u_stab": 0.7204651368540768,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999990072,
+          "oracle_u_res": 0.3826402807853313,
+          "oracle_u_stab": 0.7204679420457349,
+          "oracle_u_distract": 0.0
+        }
+      ]
+    },
+    {
+      "name": "anchor__stress",
+      "tier": "stress",
+      "band": [
+        0.03,
+        0.08
+      ],
+      "seed": 908919,
+      "concentration": 12.0,
+      "band_gate": {
+        "STATUS": "PASS",
+        "gate": "oos_real_perturbation_band",
+        "arm": "anchor__stress",
+        "target_band": [
+          0.03,
+          0.08
+        ],
+        "n": 50,
+        "fraction_in_band": 1.0,
+        "min_abs_dev_Q": 0.030547038734624277,
+        "median_abs_dev_Q": 0.053106280005204676,
+        "max_abs_dev_Q": 0.07622842157779453,
+        "n_below": 0,
+        "n_above": 0,
+        "max_abs_dev_Q_original_n4": 0.000378,
+        "diagnostics": {
+          "out_of_band_indices": [],
+          "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+        }
+      },
+      "theoretical_Q": 0.6500000000000001,
+      "theoretical_A": 0.12515596827166336,
+      "theoretical_x": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "dev_Q_abs_range": [
+        0.030547038734624277,
+        0.07622842157779453
+      ],
+      "max_abs_dev_Q": 0.07622842157779453,
+      "max_abs_dev_A": 0.054603968486795856,
+      "summary": {
+        "u_win": {
+          "baseline": 0.999999999999865,
+          "baseline_degenerate": false,
+          "oos_mean": 0.999999999999865,
+          "oos_std": 1.2101753159535791e-15,
+          "retention_mean": 1.0000000000000002,
+          "retention_ci95": [
+            0.9999999999999999,
+            1.0000000000000007
+          ],
+          "absolute_deviation_mean": 9.01501095995627e-16,
+          "relative_bias_mean": 7.549516567452083e-17,
+          "relative_bias_abs_mean": 9.01501095995749e-16,
+          "oracle_adjusted_retention": 1.0000000000009344,
+          "oracle_mean": 0.9999999999989306
+        },
+        "u_res": {
+          "baseline": 0.38242454733312914,
+          "baseline_degenerate": false,
+          "oos_mean": 0.38250934136548276,
+          "oos_std": 0.0003670670092772038,
+          "retention_mean": 1.0002217274830942,
+          "retention_ci95": [
+            0.9999556729510247,
+            1.0004877820151639
+          ],
+          "absolute_deviation_mean": 0.0003335726942577044,
+          "relative_bias_mean": 0.00022172748309413876,
+          "relative_bias_abs_mean": 0.0008722575383403149,
+          "oracle_adjusted_retention": 0.9999643973967781,
+          "oracle_mean": 0.38252296692052473
+        },
+        "u_stab": {
+          "baseline": 0.7199694667104612,
+          "baseline_degenerate": false,
+          "oos_mean": 0.7201451449119705,
+          "oos_std": 0.0008668077506892032,
+          "retention_mean": 1.0002440078498218,
+          "retention_ci95": [
+            0.9999102897389848,
+            1.000577725960659
+          ],
+          "absolute_deviation_mean": 0.0007939763171921444,
+          "relative_bias_mean": 0.00024400784982177314,
+          "relative_bias_abs_mean": 0.00110279165145686,
+          "oracle_adjusted_retention": 0.9999883910184845,
+          "oracle_mean": 0.7201535095210452
+        },
+        "u_distract": {
+          "baseline": 0.0,
+          "baseline_degenerate": true,
+          "oos_mean": 0.0,
+          "oos_std": 0.0,
+          "retention_mean": null,
+          "retention_ci95": null,
+          "absolute_deviation_mean": 0.0,
+          "relative_bias_mean": null,
+          "relative_bias_abs_mean": null,
+          "oracle_adjusted_retention": 0.0,
+          "oracle_mean": 0.0
+        }
+      },
+      "decay_curves": {
+        "u_win": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030547038734624277,
+              0.039683315303258325
+            ],
+            "n": 16,
+            "mean_abs_dev_Q": 0.034412062922687434,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.000000000000617
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039683315303258325,
+              0.04881959187189237
+            ],
+            "n": 5,
+            "mean_abs_dev_Q": 0.04315356506889674,
+            "mean_retention": 1.0000000000000004,
+            "mean_oracle_adjusted": 1.000000000001105
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.04881959187189237,
+              0.05795586844052643
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.05270987054963968,
+            "mean_retention": 1.0000000000000004,
+            "mean_oracle_adjusted": 1.0000000000006124
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.05795586844052643,
+              0.06709214500916047
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.06364871051270628,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0000000000012998
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06709214500916047,
+              0.07622842157779453
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.07261176660817019,
+            "mean_retention": 0.9999999999999999,
+            "mean_oracle_adjusted": 1.0000000000011697
+          }
+        ],
+        "u_res": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030547038734624277,
+              0.039683315303258325
+            ],
+            "n": 16,
+            "mean_abs_dev_Q": 0.034412062922687434,
+            "mean_retention": 1.0001500394946663,
+            "mean_oracle_adjusted": 0.9999659782949828
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039683315303258325,
+              0.04881959187189237
+            ],
+            "n": 5,
+            "mean_abs_dev_Q": 0.04315356506889674,
+            "mean_retention": 1.000413875241919,
+            "mean_oracle_adjusted": 0.9999629618833369
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.04881959187189237,
+              0.05795586844052643
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.05270987054963968,
+            "mean_retention": 0.9997648031779661,
+            "mean_oracle_adjusted": 0.9999744160031349
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.05795586844052643,
+              0.06709214500916047
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.06364871051270628,
+            "mean_retention": 1.0004093557119735,
+            "mean_oracle_adjusted": 0.9999598523557282
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06709214500916047,
+              0.07622842157779453
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.07261176660817019,
+            "mean_retention": 1.0003474322220791,
+            "mean_oracle_adjusted": 0.9999608310102728
+          }
+        ],
+        "u_stab": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030547038734624277,
+              0.039683315303258325
+            ],
+            "n": 16,
+            "mean_abs_dev_Q": 0.034412062922687434,
+            "mean_retention": 1.0001390056086237,
+            "mean_oracle_adjusted": 0.9999887594743264
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039683315303258325,
+              0.04881959187189237
+            ],
+            "n": 5,
+            "mean_abs_dev_Q": 0.04315356506889674,
+            "mean_retention": 1.000562907760873,
+            "mean_oracle_adjusted": 0.9999874321459716
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.04881959187189237,
+              0.05795586844052643
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.05270987054963968,
+            "mean_retention": 0.9996789676356675,
+            "mean_oracle_adjusted": 0.9999911922939616
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.05795586844052643,
+              0.06709214500916047
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.06364871051270628,
+            "mean_retention": 1.0004723369532544,
+            "mean_oracle_adjusted": 0.9999873208793586
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06709214500916047,
+              0.07622842157779453
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.07261176660817019,
+            "mean_retention": 1.0003904684138771,
+            "mean_oracle_adjusted": 0.9999875569794853
+          }
+        ],
+        "u_distract": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030547038734624277,
+              0.039683315303258325
+            ],
+            "n": 16,
+            "mean_abs_dev_Q": 0.034412062922687434,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039683315303258325,
+              0.04881959187189237
+            ],
+            "n": 5,
+            "mean_abs_dev_Q": 0.04315356506889674,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.04881959187189237,
+              0.05795586844052643
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.05270987054963968,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.05795586844052643,
+              0.06709214500916047
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.06364871051270628,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06709214500916047,
+              0.07622842157779453
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.07261176660817019,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          }
+        ]
+      },
+      "details": [
+        {
+          "ensemble": 0,
+          "dev_Q": 0.03615894851906065,
+          "dev_A": 0.023576147932377,
+          "u_win": 0.9999999999998663,
+          "u_res": 0.38246913233420277,
+          "u_stab": 0.7200361214994092,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999994144,
+          "oracle_u_res": 0.38248030589635973,
+          "oracle_u_stab": 0.7200433855862088,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 1,
+          "dev_Q": -0.036768628042324836,
+          "dev_A": -0.015948347296198054,
+          "u_win": 0.9999999999998636,
+          "u_res": 0.3823338853596662,
+          "u_stab": 0.7197175505256541,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823457267707706,
+          "oracle_u_stab": 0.7197250637986683,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 2,
+          "dev_Q": 0.06709289997481072,
+          "dev_A": 0.02282552377611488,
+          "u_win": 0.9999999999998632,
+          "u_res": 0.38307869433065256,
+          "u_stab": 0.7213497441460519,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999975338,
+          "oracle_u_res": 0.3831058303315259,
+          "oracle_u_stab": 0.7213642348921196,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 3,
+          "dev_Q": -0.03741917675501161,
+          "dev_A": -0.012989225356498282,
+          "u_win": 0.9999999999998651,
+          "u_res": 0.3821472841141321,
+          "u_stab": 0.7192305454814094,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3821543862269601,
+          "oracle_u_stab": 0.7192351892263569,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 4,
+          "dev_Q": -0.04969887770314718,
+          "dev_A": -0.018727252609201828,
+          "u_win": 0.9999999999998639,
+          "u_res": 0.3821867904435712,
+          "u_stab": 0.7193291341989904,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3821957213230579,
+          "oracle_u_stab": 0.7193348010841365,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 5,
+          "dev_Q": -0.07575862404615841,
+          "dev_A": -0.03156310822141116,
+          "u_win": 0.9999999999998658,
+          "u_res": 0.38190927138616415,
+          "u_stab": 0.7188199385536784,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.381910750307236,
+          "oracle_u_stab": 0.7188219058639318,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 6,
+          "dev_Q": 0.07510308513107078,
+          "dev_A": 0.03174642139008549,
+          "u_win": 0.9999999999998663,
+          "u_res": 0.38284192765567404,
+          "u_stab": 0.7210857142718425,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999975911,
+          "oracle_u_res": 0.38285995098267506,
+          "oracle_u_stab": 0.7210972544863388,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 7,
+          "dev_Q": 0.05389893215047903,
+          "dev_A": 0.02050755623939396,
+          "u_win": 0.9999999999998646,
+          "u_res": 0.3829065066587482,
+          "u_stab": 0.7209937633960599,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999979535,
+          "oracle_u_res": 0.3829286250108794,
+          "oracle_u_stab": 0.7210061947182576,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 8,
+          "dev_Q": 0.07366490025483008,
+          "dev_A": 0.0460917563169459,
+          "u_win": 0.9999999999998674,
+          "u_res": 0.38262927948289516,
+          "u_stab": 0.7205907552492163,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999982343,
+          "oracle_u_res": 0.38264178855368436,
+          "oracle_u_stab": 0.7205994365643311,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 9,
+          "dev_Q": -0.0311323456115975,
+          "dev_A": -0.009463015394458707,
+          "u_win": 0.9999999999998632,
+          "u_res": 0.38229650084749145,
+          "u_stab": 0.7194871430075604,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3823082298563306,
+          "oracle_u_stab": 0.719493920503721,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 10,
+          "dev_Q": 0.06365169068310361,
+          "dev_A": 0.035183903851188636,
+          "u_win": 0.9999999999998638,
+          "u_res": 0.383052599924533,
+          "u_stab": 0.7213472671838144,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999974769,
+          "oracle_u_res": 0.38307841619645777,
+          "oracle_u_stab": 0.7213614057524087,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 11,
+          "dev_Q": 0.03572773908856852,
+          "dev_A": 0.018211659299694843,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38271243924823406,
+          "u_stab": 0.7206148598125313,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999986209,
+          "oracle_u_res": 0.38273007008267856,
+          "oracle_u_stab": 0.720625371502096,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 12,
+          "dev_Q": -0.061305811601643945,
+          "dev_A": -0.017304444106424913,
+          "u_win": 0.9999999999998653,
+          "u_res": 0.38201997256277037,
+          "u_stab": 0.7190044486505953,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.3820243575830208,
+          "oracle_u_stab": 0.7190078597232882,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 13,
+          "dev_Q": 0.0725393656805241,
+          "dev_A": 0.054603968486795856,
+          "u_win": 0.9999999999998654,
+          "u_res": 0.38294840842691696,
+          "u_stab": 0.7211550446442216,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999974816,
+          "oracle_u_res": 0.3829701523198502,
+          "oracle_u_stab": 0.7211675799386638,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 14,
+          "dev_Q": -0.05823452714238586,
+          "dev_A": -0.016471216268492697,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.382050892026225,
+          "u_stab": 0.7189980815293625,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.38205642805262396,
+          "oracle_u_stab": 0.719001768639824,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 15,
+          "dev_Q": 0.07254629180441186,
+          "dev_A": 0.035062668533863334,
+          "u_win": 0.999999999999867,
+          "u_res": 0.3827760932332365,
+          "u_stab": 0.7208456279379438,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999976609,
+          "oracle_u_res": 0.38279235035990633,
+          "oracle_u_stab": 0.7208556701871744,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 16,
+          "dev_Q": 0.07076619047256616,
+          "dev_A": 0.04406471709691345,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38282052068710903,
+          "u_stab": 0.7206015744678866,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999985616,
+          "oracle_u_res": 0.38284109153104795,
+          "oracle_u_stab": 0.7206123859446978,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 17,
+          "dev_Q": 0.06620201817718063,
+          "dev_A": 0.027827368646498984,
+          "u_win": 0.9999999999998629,
+          "u_res": 0.3832229381001504,
+          "u_stab": 0.7218283743564964,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999968421,
+          "oracle_u_res": 0.3832529290807044,
+          "oracle_u_stab": 0.721844832390919,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 18,
+          "dev_Q": 0.051792486715869335,
+          "dev_A": 0.031024112527922587,
+          "u_win": 0.9999999999998674,
+          "u_res": 0.3825218085205177,
+          "u_stab": 0.7202992493161031,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999986238,
+          "oracle_u_res": 0.38253197364015057,
+          "oracle_u_stab": 0.7203066055976888,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 19,
+          "dev_Q": 0.04527823049352386,
+          "dev_A": 0.02286441089106317,
+          "u_win": 0.9999999999998663,
+          "u_res": 0.3826330338243592,
+          "u_stab": 0.7205204534140655,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999984358,
+          "oracle_u_res": 0.382646921430916,
+          "oracle_u_stab": 0.7205295313111584,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 20,
+          "dev_Q": -0.07276574406979974,
+          "dev_A": -0.028417288335994287,
+          "u_win": 0.999999999999861,
+          "u_res": 0.382412617222199,
+          "u_stab": 0.7198984770662243,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3824289963986761,
+          "oracle_u_stab": 0.7199083896641594,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 21,
+          "dev_Q": 0.04843570547862919,
+          "dev_A": 0.021120696184245086,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.3827711324806257,
+          "u_stab": 0.7207063826606528,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999984427,
+          "oracle_u_res": 0.3827900063338511,
+          "oracle_u_stab": 0.7207173497178669,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 22,
+          "dev_Q": -0.063143682471141,
+          "dev_A": -0.03170852766172326,
+          "u_win": 0.9999999999998642,
+          "u_res": 0.38214082137498023,
+          "u_stab": 0.7193654826124393,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3821479020689859,
+          "oracle_u_stab": 0.7193708697633221,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 23,
+          "dev_Q": 0.06504857340557402,
+          "dev_A": 0.0348416323900283,
+          "u_win": 0.9999999999998662,
+          "u_res": 0.38270184033074905,
+          "u_stab": 0.7205336372563886,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999984336,
+          "oracle_u_res": 0.3827177735877158,
+          "oracle_u_stab": 0.720543121037921,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 24,
+          "dev_Q": -0.052851958586295544,
+          "dev_A": -0.0193397899373393,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3819523004526255,
+          "u_stab": 0.7188484620678164,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.38195445814508194,
+          "oracle_u_stab": 0.7188505903394985,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 25,
+          "dev_Q": 0.04022073954621763,
+          "dev_A": 0.016687802707036015,
+          "u_win": 0.9999999999998654,
+          "u_res": 0.3827053745731679,
+          "u_stab": 0.7207542174337787,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999982472,
+          "oracle_u_res": 0.3827213896625489,
+          "oracle_u_stab": 0.7207647229351586,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 26,
+          "dev_Q": -0.030547038734624277,
+          "dev_A": -0.012296157615413875,
+          "u_win": 0.999999999999865,
+          "u_res": 0.38218460218403744,
+          "u_stab": 0.7193726195671774,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3821919217325058,
+          "oracle_u_stab": 0.7193776610097107,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 27,
+          "dev_Q": -0.05639144845421851,
+          "dev_A": -0.014772901851063322,
+          "u_win": 0.9999999999998657,
+          "u_res": 0.3820266665786573,
+          "u_stab": 0.7190885317283813,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38203027467669015,
+          "oracle_u_stab": 0.7190918397149244,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 28,
+          "dev_Q": 0.03130169751323142,
+          "dev_A": 0.014794318891787644,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3827160064700388,
+          "u_stab": 0.7206931793644318,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999985052,
+          "oracle_u_res": 0.38273353732922755,
+          "oracle_u_stab": 0.7207039585491358,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 29,
+          "dev_Q": 0.03131695658609035,
+          "dev_A": 0.014614925812456436,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.3826343570593733,
+          "u_stab": 0.7203603399189985,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999990808,
+          "oracle_u_res": 0.3826506364339386,
+          "oracle_u_stab": 0.7203698915031085,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 30,
+          "dev_Q": 0.03702912708614259,
+          "dev_A": 0.017302162846429603,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38269647884884095,
+          "u_stab": 0.720524742519581,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999987865,
+          "oracle_u_res": 0.3827141130178979,
+          "oracle_u_stab": 0.720535033958206,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 31,
+          "dev_Q": 0.03206937630509388,
+          "dev_A": 0.01797757226223151,
+          "u_win": 0.999999999999865,
+          "u_res": 0.3826991045511888,
+          "u_stab": 0.7206234225986137,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999986493,
+          "oracle_u_res": 0.38271634196829585,
+          "oracle_u_stab": 0.7206339837500442,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 32,
+          "dev_Q": 0.03834491683469243,
+          "dev_A": 0.014447013910795142,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3825933563161926,
+          "u_stab": 0.7204029335671183,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999987392,
+          "oracle_u_res": 0.3826068688546884,
+          "oracle_u_stab": 0.7204117234622017,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 33,
+          "dev_Q": 0.03635602295453333,
+          "dev_A": 0.01725370844244295,
+          "u_win": 0.9999999999998649,
+          "u_res": 0.3827214841462977,
+          "u_stab": 0.7206697930628791,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999985953,
+          "oracle_u_res": 0.38273925083837085,
+          "oracle_u_stab": 0.7206806094853493,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 34,
+          "dev_Q": 0.06694320987490421,
+          "dev_A": 0.01967699579758503,
+          "u_win": 0.9999999999998643,
+          "u_res": 0.38302449534155714,
+          "u_stab": 0.7212852581681044,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.999999999997519,
+          "oracle_u_res": 0.38304936854412397,
+          "oracle_u_stab": 0.7212990843258502,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 35,
+          "dev_Q": -0.07149687373467029,
+          "dev_A": -0.025876130371577988,
+          "u_win": 0.9999999999998643,
+          "u_res": 0.38201292835015066,
+          "u_stab": 0.7189270536125193,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38201837934973804,
+          "oracle_u_stab": 0.7189307141008889,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 36,
+          "dev_Q": -0.05336060142411381,
+          "dev_A": -0.017903882535492383,
+          "u_win": 0.9999999999998649,
+          "u_res": 0.3820108416855689,
+          "u_stab": 0.7188610666979516,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38201561131604156,
+          "oracle_u_stab": 0.718864018360886,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 37,
+          "dev_Q": -0.040217798928284476,
+          "dev_A": -0.013788442611713539,
+          "u_win": 0.9999999999998648,
+          "u_res": 0.38219995228122683,
+          "u_stab": 0.719415113595362,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.38220812839100154,
+          "oracle_u_stab": 0.7194206619404788,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 38,
+          "dev_Q": -0.03204890548967276,
+          "dev_A": -0.010374774455745167,
+          "u_win": 0.9999999999998661,
+          "u_res": 0.38202384103295844,
+          "u_stab": 0.7189929802793611,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3820269791208249,
+          "oracle_u_stab": 0.7189955681136734,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 39,
+          "dev_Q": 0.05097478881335438,
+          "dev_A": 0.023079024933846587,
+          "u_win": 0.9999999999998659,
+          "u_res": 0.3827373017248117,
+          "u_stab": 0.7207481250669098,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999981936,
+          "oracle_u_res": 0.38275406916564825,
+          "oracle_u_stab": 0.7207586876078327,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 40,
+          "dev_Q": -0.0735509494630967,
+          "dev_A": -0.029170016382180225,
+          "u_win": 0.9999999999998646,
+          "u_res": 0.38197575440933595,
+          "u_stab": 0.7188188267808467,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.38198008046717025,
+          "oracle_u_stab": 0.7188217072183163,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 41,
+          "dev_Q": 0.03558694740824897,
+          "dev_A": 0.01637261164362791,
+          "u_win": 0.9999999999998653,
+          "u_res": 0.3826558538161957,
+          "u_stab": 0.7205734187026314,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999986254,
+          "oracle_u_res": 0.38267146213804476,
+          "oracle_u_stab": 0.7205833184237109,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 42,
+          "dev_Q": 0.04161535089782853,
+          "dev_A": 0.01710784843871105,
+          "u_win": 0.9999999999998661,
+          "u_res": 0.3826046237664822,
+          "u_stab": 0.7204775484504617,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999986781,
+          "oracle_u_res": 0.3826185334666442,
+          "oracle_u_stab": 0.7204867243885167,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 43,
+          "dev_Q": 0.03707885902638064,
+          "dev_A": 0.024046910223346707,
+          "u_win": 0.9999999999998663,
+          "u_res": 0.3825515906008612,
+          "u_stab": 0.7202610414734574,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999989506,
+          "oracle_u_res": 0.38256435129136857,
+          "oracle_u_stab": 0.7202691735518836,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 44,
+          "dev_Q": -0.06982785308830886,
+          "dev_A": -0.02627281130031997,
+          "u_win": 0.9999999999998632,
+          "u_res": 0.38220717411655997,
+          "u_stab": 0.7194655578702666,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3822170641618633,
+          "oracle_u_stab": 0.7194722794321489,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 45,
+          "dev_Q": 0.060560621667798964,
+          "dev_A": 0.03153156210313296,
+          "u_win": 0.9999999999998652,
+          "u_res": 0.38291692495816143,
+          "u_stab": 0.7211548075405647,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999976295,
+          "oracle_u_res": 0.3829383864400888,
+          "oracle_u_stab": 0.721167514147861,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 46,
+          "dev_Q": -0.031706320807725175,
+          "dev_A": -0.013278182611193318,
+          "u_win": 0.9999999999998647,
+          "u_res": 0.3822749009736326,
+          "u_stab": 0.7195520526891359,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3822848874489504,
+          "oracle_u_stab": 0.7195584262563417,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 47,
+          "dev_Q": 0.06656272656379725,
+          "dev_A": 0.03733922660466424,
+          "u_win": 0.9999999999998666,
+          "u_res": 0.38277598272763563,
+          "u_stab": 0.7208391768478466,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999977471,
+          "oracle_u_res": 0.38279288340368295,
+          "oracle_u_stab": 0.7208495419481937,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 48,
+          "dev_Q": -0.06483424353953327,
+          "dev_A": -0.01892357387094251,
+          "u_win": 0.9999999999998658,
+          "u_res": 0.38190448271302657,
+          "u_stab": 0.7187388148024226,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.38190622885544645,
+          "oracle_u_stab": 0.7187407565298476,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 49,
+          "dev_Q": 0.07622842157779453,
+          "dev_A": 0.033523713046530235,
+          "u_win": 0.9999999999998642,
+          "u_res": 0.38307629801974713,
+          "u_stab": 0.7214487899533137,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.999999999997279,
+          "oracle_u_res": 0.38310245588029046,
+          "oracle_u_stab": 0.7214631571032253,
+          "oracle_u_distract": 0.0
+        }
+      ]
+    },
+    {
+      "name": "L02_orthogonal_corner__local",
+      "tier": "local",
+      "band": [
+        0.005,
+        0.02
+      ],
+      "seed": 917919,
+      "concentration": 45.0,
+      "band_gate": {
+        "STATUS": "PASS",
+        "gate": "oos_real_perturbation_band",
+        "arm": "L02_orthogonal_corner__local",
+        "target_band": [
+          0.005,
+          0.02
+        ],
+        "n": 50,
+        "fraction_in_band": 1.0,
+        "min_abs_dev_Q": 0.005350107011673266,
+        "median_abs_dev_Q": 0.013317406493657813,
+        "max_abs_dev_Q": 0.019811497627080232,
+        "n_below": 0,
+        "n_above": 0,
+        "max_abs_dev_Q_original_n4": 0.000378,
+        "diagnostics": {
+          "out_of_band_indices": [],
+          "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+        }
+      },
+      "theoretical_Q": 0.8000000000000002,
+      "theoretical_A": 0.0,
+      "theoretical_x": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "dev_Q_abs_range": [
+        0.005350107011673266,
+        0.019811497627080232
+      ],
+      "max_abs_dev_Q": 0.019811497627080232,
+      "max_abs_dev_A": 0.0036378452977268933,
+      "summary": {
+        "u_win": {
+          "baseline": 1.0,
+          "baseline_degenerate": false,
+          "oos_mean": 1.0,
+          "oos_std": 2.0249112442049608e-16,
+          "retention_mean": 1.0,
+          "retention_ci95": [
+            0.9999999999999999,
+            1.0
+          ],
+          "absolute_deviation_mean": 1.532107773982716e-16,
+          "relative_bias_mean": -5.551115123125783e-17,
+          "relative_bias_abs_mean": 1.532107773982716e-16,
+          "oracle_adjusted_retention": 1.0,
+          "oracle_mean": 1.0
+        },
+        "u_res": {
+          "baseline": 0.33295020844992185,
+          "baseline_degenerate": false,
+          "oos_mean": 0.3329502200803555,
+          "oos_std": 1.2994998940983616e-07,
+          "retention_mean": 1.0000000349314504,
+          "retention_ci95": [
+            0.999999926746207,
+            1.0000001431166938
+          ],
+          "absolute_deviation_mean": 1.1348777533615184e-07,
+          "relative_bias_mean": 3.493145037527771e-08,
+          "relative_bias_abs_mean": 3.4085509621544875e-07,
+          "oracle_adjusted_retention": 1.00000016772307,
+          "oracle_mean": 0.3329501642376964
+        },
+        "u_stab": {
+          "baseline": 0.7437888682383151,
+          "baseline_degenerate": false,
+          "oos_mean": 0.7438047013305632,
+          "oos_std": 0.00018175927117623994,
+          "retention_mean": 1.000021287078799,
+          "retention_ci95": [
+            0.9999535513251158,
+            1.0000890228324824
+          ],
+          "absolute_deviation_mean": 0.00015887505153620475,
+          "relative_bias_mean": 2.1287078798984568e-05,
+          "relative_bias_abs_mean": 0.00021360235185087506,
+          "oracle_adjusted_retention": 0.99999997287305,
+          "oracle_mean": 0.7438047215496101
+        },
+        "u_distract": {
+          "baseline": 0.0,
+          "baseline_degenerate": true,
+          "oos_mean": 0.0,
+          "oos_std": 0.0,
+          "retention_mean": null,
+          "retention_ci95": null,
+          "absolute_deviation_mean": 0.0,
+          "relative_bias_mean": null,
+          "relative_bias_abs_mean": null,
+          "oracle_adjusted_retention": 0.0,
+          "oracle_mean": 0.0
+        }
+      },
+      "decay_curves": {
+        "u_win": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005350107011673266,
+              0.00824238513475466
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.006867012954860284,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00824238513475466,
+              0.011134663257836052
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.009926283964081906,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.011134663257836052,
+              0.014026941380917445
+            ],
+            "n": 8,
+            "mean_abs_dev_Q": 0.012500960462632549,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.014026941380917445,
+              0.01691921950399884
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.015122497317871875,
+            "mean_retention": 0.9999999999999998,
+            "mean_oracle_adjusted": 0.9999999999999998
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.01691921950399884,
+              0.019811497627080232
+            ],
+            "n": 14,
+            "mean_abs_dev_Q": 0.01851545309237268,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0
+          }
+        ],
+        "u_res": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005350107011673266,
+              0.00824238513475466
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.006867012954860284,
+            "mean_retention": 1.0000001218151127,
+            "mean_oracle_adjusted": 1.0000005689713811
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00824238513475466,
+              0.011134663257836052
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.009926283964081906,
+            "mean_retention": 1.0000000124222654,
+            "mean_oracle_adjusted": 1.0000002372561385
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.011134663257836052,
+              0.014026941380917445
+            ],
+            "n": 8,
+            "mean_abs_dev_Q": 0.012500960462632549,
+            "mean_retention": 1.000000206122242,
+            "mean_oracle_adjusted": 1.0000005400100989
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.014026941380917445,
+              0.01691921950399884
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.015122497317871875,
+            "mean_retention": 0.9999999664370709,
+            "mean_oracle_adjusted": 1.0000001840433475
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.01691921950399884,
+              0.019811497627080232
+            ],
+            "n": 14,
+            "mean_abs_dev_Q": 0.01851545309237268,
+            "mean_retention": 0.9999999602766548,
+            "mean_oracle_adjusted": 0.9999996880730032
+          }
+        ],
+        "u_stab": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005350107011673266,
+              0.00824238513475466
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.006867012954860284,
+            "mean_retention": 1.0000796699896615,
+            "mean_oracle_adjusted": 0.9999999068425665
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00824238513475466,
+              0.011134663257836052
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.009926283964081906,
+            "mean_retention": 1.0000120664838907,
+            "mean_oracle_adjusted": 0.999999962804308
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.011134663257836052,
+              0.014026941380917445
+            ],
+            "n": 8,
+            "mean_abs_dev_Q": 0.012500960462632549,
+            "mean_retention": 1.0001100512077414,
+            "mean_oracle_adjusted": 0.9999999133232638
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.014026941380917445,
+              0.01691921950399884
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.015122497317871875,
+            "mean_retention": 0.999983749643131,
+            "mean_oracle_adjusted": 0.9999999735414766
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.01691921950399884,
+              0.019811497627080232
+            ],
+            "n": 14,
+            "mean_abs_dev_Q": 0.01851545309237268,
+            "mean_retention": 0.9999754304711628,
+            "mean_oracle_adjusted": 1.0000000473504473
+          }
+        ],
+        "u_distract": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.005350107011673266,
+              0.00824238513475466
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.006867012954860284,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.00824238513475466,
+              0.011134663257836052
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.009926283964081906,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.011134663257836052,
+              0.014026941380917445
+            ],
+            "n": 8,
+            "mean_abs_dev_Q": 0.012500960462632549,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.014026941380917445,
+              0.01691921950399884
+            ],
+            "n": 10,
+            "mean_abs_dev_Q": 0.015122497317871875,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.01691921950399884,
+              0.019811497627080232
+            ],
+            "n": 14,
+            "mean_abs_dev_Q": 0.01851545309237268,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          }
+        ]
+      },
+      "details": [
+        {
+          "ensemble": 0,
+          "dev_Q": -0.016940922899172928,
+          "dev_A": 0.0005699356552258583,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329500444125344,
+          "u_stab": 0.7435370243619169,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329506860871877,
+          "oracle_u_stab": 0.7435367815670596,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 1,
+          "dev_Q": 0.006718874319537438,
+          "dev_A": -0.0005281135340826276,
+          "u_win": 0.9999999999999996,
+          "u_res": 0.3329502933079554,
+          "u_stab": 0.7439083289549533,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329500775655415,
+          "oracle_u_stab": 0.7439084130948708,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 2,
+          "dev_Q": 0.01415445865424192,
+          "dev_A": -0.00047197641208523056,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33295038070773647,
+          "u_stab": 0.7440123513002928,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329499993421181,
+          "oracle_u_stab": 0.7440124972203044,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 3,
+          "dev_Q": 0.013006444152233287,
+          "dev_A": -0.003332607521283478,
+          "u_win": 1.0,
+          "u_res": 0.3329503245243909,
+          "u_stab": 0.7439830986369387,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33294956832551426,
+          "oracle_u_stab": 0.7439833760877355,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 4,
+          "dev_Q": 0.01852788442958264,
+          "dev_A": -0.001554248186168155,
+          "u_win": 1.0,
+          "u_res": 0.33295048227313173,
+          "u_stab": 0.744118068748371,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329502275472103,
+          "oracle_u_stab": 0.7441181782596877,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 5,
+          "dev_Q": -0.019784312809995597,
+          "dev_A": -0.0024174192310422045,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329500663502021,
+          "u_stab": 0.7435771146136756,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.3329507432098284,
+          "oracle_u_stab": 0.7435768687245643,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 6,
+          "dev_Q": -0.010035117001085059,
+          "dev_A": 0.0009829121141350136,
+          "u_win": 1.0,
+          "u_res": 0.3329500939466119,
+          "u_stab": 0.7436408329217989,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329502559442137,
+          "oracle_u_stab": 0.7436407671283236,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 7,
+          "dev_Q": 0.007229209177267881,
+          "dev_A": 0.0003026090212518539,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329502808745466,
+          "u_stab": 0.7439100815435419,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33294981884404534,
+          "oracle_u_stab": 0.7439102509807639,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 8,
+          "dev_Q": 0.006318896186880307,
+          "dev_A": -0.0010742519338703348,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.332950302808792,
+          "u_stab": 0.7439080273903561,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329501348471588,
+          "oracle_u_stab": 0.7439080934142265,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 9,
+          "dev_Q": 0.01094639892640048,
+          "dev_A": 0.0002577796361662462,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329502586983916,
+          "u_stab": 0.7438732871183809,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33294948602037583,
+          "oracle_u_stab": 0.7438735523302369,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 10,
+          "dev_Q": 0.01250983991455279,
+          "dev_A": 0.0012322909999684301,
+          "u_win": 1.0,
+          "u_res": 0.3329503992069248,
+          "u_stab": 0.7440274117136174,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329499996062851,
+          "oracle_u_stab": 0.7440275632131907,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 11,
+          "dev_Q": 0.016079397728765654,
+          "dev_A": -0.003248447793705564,
+          "u_win": 0.9999999999999996,
+          "u_res": 0.3329502066412707,
+          "u_stab": 0.7438567956439874,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329490961218627,
+          "oracle_u_stab": 0.7438571848186954,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 12,
+          "dev_Q": -0.00796888120573147,
+          "dev_A": -0.000734443085087726,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.332950117417397,
+          "u_stab": 0.7436553977470424,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295044593079914,
+          "oracle_u_stab": 0.7436552744752989,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 13,
+          "dev_Q": -0.015538891437449798,
+          "dev_A": -0.0025488341489202284,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295007581506963,
+          "u_stab": 0.7436677783517558,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329501940543132,
+          "oracle_u_stab": 0.7436677412980268,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 14,
+          "dev_Q": 0.01160340827109363,
+          "dev_A": -0.0005891715889129155,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329502326323041,
+          "u_stab": 0.7438129593558791,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.33294983479950635,
+          "oracle_u_stab": 0.7438130877623308,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 15,
+          "dev_Q": -0.010463337694828656,
+          "dev_A": 0.0013572387835453458,
+          "u_win": 1.0,
+          "u_res": 0.3329501351812355,
+          "u_stab": 0.7436774898015986,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329505226200147,
+          "oracle_u_stab": 0.7436773494200617,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 16,
+          "dev_Q": 0.018510924076564184,
+          "dev_A": -0.0002850915124351487,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.332950322091348,
+          "u_stab": 0.7440065571909993,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329490714012817,
+          "oracle_u_stab": 0.7440070033535918,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 17,
+          "dev_Q": -0.01895820963575834,
+          "dev_A": -0.0036378452977268933,
+          "u_win": 0.9999999999999994,
+          "u_res": 0.33294999145022375,
+          "u_stab": 0.7434987748408659,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.33295080117554576,
+          "oracle_u_stab": 0.7434984802275908,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 18,
+          "dev_Q": -0.017263234210622147,
+          "dev_A": 0.0007975077566820109,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329501470833796,
+          "u_stab": 0.7436823640724729,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33295093044144913,
+          "oracle_u_stab": 0.7436820946162264,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 19,
+          "dev_Q": 0.01259401283592898,
+          "dev_A": -0.0010594091176841243,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.33295025778702386,
+          "u_stab": 0.7438271677955968,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33294987343577803,
+          "oracle_u_stab": 0.7438272879631105,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 20,
+          "dev_Q": -0.019358148800529995,
+          "dev_A": 1.0004119834666807e-05,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329499902089374,
+          "u_stab": 0.7434777776426419,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295061358166095,
+          "oracle_u_stab": 0.7434775379540041,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 21,
+          "dev_Q": 0.009294000606518193,
+          "dev_A": 0.000366823409205598,
+          "u_win": 1.0,
+          "u_res": 0.33295030103061124,
+          "u_stab": 0.7438906347930969,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.332950083125455,
+          "oracle_u_stab": 0.7438907110824283,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 22,
+          "dev_Q": -0.019071978675541112,
+          "dev_A": 0.0021601167366098444,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329501405289639,
+          "u_stab": 0.743708610197725,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329507632034357,
+          "oracle_u_stab": 0.7437084058318602,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 23,
+          "dev_Q": 0.006540839863520054,
+          "dev_A": 0.0008655565957063913,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329502373693498,
+          "u_stab": 0.7438136432113956,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329501180075227,
+          "oracle_u_stab": 0.7438136807521134,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 24,
+          "dev_Q": 0.010584957212638746,
+          "dev_A": -0.0008871188143882979,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329503193119884,
+          "u_stab": 0.7439437903943051,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329499509850434,
+          "oracle_u_stab": 0.7439439281412069,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 25,
+          "dev_Q": 0.015731971470947625,
+          "dev_A": -0.0021361627499831945,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329504218659699,
+          "u_stab": 0.74407328073905,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33294983393131433,
+          "oracle_u_stab": 0.7440735015250022,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 26,
+          "dev_Q": 0.008454963359302625,
+          "dev_A": -5.913969970906916e-05,
+          "u_win": 1.0,
+          "u_res": 0.33295031042225776,
+          "u_stab": 0.7439347621468991,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329500195453523,
+          "oracle_u_stab": 0.7439348733656461,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 27,
+          "dev_Q": 0.014232096627667556,
+          "dev_A": -0.00033233860898068093,
+          "u_win": 1.0,
+          "u_res": 0.33295025555694446,
+          "u_stab": 0.7438214559408873,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329499319557618,
+          "oracle_u_stab": 0.7438215541468947,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 28,
+          "dev_Q": -0.012144317977820451,
+          "dev_A": 0.0008746978543885579,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295009685620225,
+          "u_stab": 0.7436047948099128,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329506241032125,
+          "oracle_u_stab": 0.7436045953070574,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 29,
+          "dev_Q": 0.015456954403259116,
+          "dev_A": -0.0007324573637592222,
+          "u_win": 1.0,
+          "u_res": 0.33295036975777165,
+          "u_stab": 0.7439642312785703,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33295025773813614,
+          "oracle_u_stab": 0.7439642768000966,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 30,
+          "dev_Q": -0.010873918264598936,
+          "dev_A": -0.0006362900018503021,
+          "u_win": 1.0,
+          "u_res": 0.33295014067088435,
+          "u_stab": 0.7437220555704033,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.33295034830117193,
+          "oracle_u_stab": 0.7437219870231205,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 31,
+          "dev_Q": -0.01701344456770104,
+          "dev_A": -0.0006103666431976797,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329502242780297,
+          "u_stab": 0.7438138292888696,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33295074708945704,
+          "oracle_u_stab": 0.7438136653240097,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 32,
+          "dev_Q": -0.008662070614036343,
+          "dev_A": 0.0009508317919261107,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295007964980716,
+          "u_stab": 0.743596550347706,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999996,
+          "oracle_u_res": 0.33295051498665845,
+          "oracle_u_stab": 0.7435963824258878,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 33,
+          "dev_Q": -0.015060042071622592,
+          "dev_A": -0.0006383775033379552,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295006820294126,
+          "u_stab": 0.7436212231898937,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329502614635044,
+          "oracle_u_stab": 0.7436211469168355,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 34,
+          "dev_Q": 0.018986917874148745,
+          "dev_A": 0.0020764070173817525,
+          "u_win": 1.0,
+          "u_res": 0.3329504136297944,
+          "u_stab": 0.7440993326801465,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329497019338056,
+          "oracle_u_stab": 0.7440996050768596,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 35,
+          "dev_Q": 0.018246409246665984,
+          "dev_A": 0.0031811700182230343,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295023355459025,
+          "u_stab": 0.7437808129201544,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329499644084348,
+          "oracle_u_stab": 0.7437808879204887,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 36,
+          "dev_Q": 0.00794228291941157,
+          "dev_A": 0.0006992152020358967,
+          "u_win": 0.9999999999999997,
+          "u_res": 0.33295026174825715,
+          "u_stab": 0.7438736486025906,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329498873430981,
+          "oracle_u_stab": 0.7438737827512667,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 37,
+          "dev_Q": 0.010348465068282353,
+          "dev_A": -0.0014404586707080283,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329503320402012,
+          "u_stab": 0.7439747279205499,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329498606824256,
+          "oracle_u_stab": 0.7439749063284438,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 38,
+          "dev_Q": -0.014848815717962038,
+          "dev_A": 0.0005675107367343312,
+          "u_win": 1.0,
+          "u_res": 0.33295006758356177,
+          "u_stab": 0.7435483056395726,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329510030186859,
+          "oracle_u_stab": 0.7435479642344207,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 39,
+          "dev_Q": -0.010206867167874,
+          "dev_A": 0.0004825367160941079,
+          "u_win": 1.0,
+          "u_res": 0.33295007295446366,
+          "u_stab": 0.7436275665144724,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329503647300326,
+          "oracle_u_stab": 0.7436274609203686,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 40,
+          "dev_Q": -0.019811497627080232,
+          "dev_A": -0.0009359329469902488,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329500139623126,
+          "u_stab": 0.7434987352652225,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295085948353753,
+          "oracle_u_stab": 0.7434984224621615,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 41,
+          "dev_Q": 0.009319027689335568,
+          "dev_A": -0.0006168543788762528,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329502945386413,
+          "u_stab": 0.7438945771726196,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295006256887777,
+          "oracle_u_stab": 0.7438946611136972,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 42,
+          "dev_Q": 0.011514847562115627,
+          "dev_A": 0.000625276830072785,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329503416774583,
+          "u_stab": 0.744008660176348,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329496304951883,
+          "oracle_u_stab": 0.74400892503712,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 43,
+          "dev_Q": 0.017841337864165085,
+          "dev_A": -0.0011797683154346154,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.33295028950288197,
+          "u_stab": 0.7438979866210499,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33294976406366006,
+          "oracle_u_stab": 0.7438981673492476,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 44,
+          "dev_Q": -0.014414919203429966,
+          "dev_A": 0.0014844937408715173,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329500225028969,
+          "u_stab": 0.743554392934008,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.3329503798959582,
+          "oracle_u_stab": 0.7435542555590877,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 45,
+          "dev_Q": 0.013289491495398154,
+          "dev_A": 0.0005369994344137309,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.33295040846390955,
+          "u_stab": 0.7440371090643816,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329501151134147,
+          "oracle_u_stab": 0.7440372252858869,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 46,
+          "dev_Q": 0.005350107011673266,
+          "dev_A": 0.0012399071932293554,
+          "u_win": 1.0,
+          "u_res": 0.3329502495317251,
+          "u_stab": 0.7438677537784266,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329499344474271,
+          "oracle_u_stab": 0.7438678708888986,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 47,
+          "dev_Q": -0.013345321491917472,
+          "dev_A": -0.0024479555645663615,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.33295015547870854,
+          "u_stab": 0.7436645832598809,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295113238344654,
+          "oracle_u_stab": 0.7436642402652371,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 48,
+          "dev_Q": -0.01570742586337248,
+          "dev_A": -0.0033682805235615153,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33295010411721315,
+          "u_stab": 0.743647999019692,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.33295040246449115,
+          "oracle_u_stab": 0.7436478886911173,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 49,
+          "dev_Q": 0.01890112057568949,
+          "dev_A": -0.0005654598104341478,
+          "u_win": 1.0,
+          "u_res": 0.3329503738100315,
+          "u_stab": 0.7440913233036426,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33294931351461726,
+          "oracle_u_stab": 0.7440917210441519,
+          "oracle_u_distract": 0.0
+        }
+      ]
+    },
+    {
+      "name": "L02_orthogonal_corner__stress",
+      "tier": "stress",
+      "band": [
+        0.03,
+        0.08
+      ],
+      "seed": 918919,
+      "concentration": 12.0,
+      "band_gate": {
+        "STATUS": "PASS",
+        "gate": "oos_real_perturbation_band",
+        "arm": "L02_orthogonal_corner__stress",
+        "target_band": [
+          0.03,
+          0.08
+        ],
+        "n": 50,
+        "fraction_in_band": 1.0,
+        "min_abs_dev_Q": 0.030211975032822136,
+        "median_abs_dev_Q": 0.05761132383959683,
+        "max_abs_dev_Q": 0.0781869462792224,
+        "n_below": 0,
+        "n_above": 0,
+        "max_abs_dev_Q_original_n4": 0.000378,
+        "diagnostics": {
+          "out_of_band_indices": [],
+          "hint": "禁止把 (Q,A) 水平集切空间投影产生的 dev_Q≈0 当作样本外扰动；需沿 Q 梯度方向显式注入目标幅度的失真"
+        }
+      },
+      "theoretical_Q": 0.8000000000000002,
+      "theoretical_A": 0.0,
+      "theoretical_x": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      "dev_Q_abs_range": [
+        0.030211975032822136,
+        0.0781869462792224
+      ],
+      "max_abs_dev_Q": 0.0781869462792224,
+      "max_abs_dev_A": 0.03129294756169243,
+      "summary": {
+        "u_win": {
+          "baseline": 1.0,
+          "baseline_degenerate": false,
+          "oos_mean": 1.0,
+          "oos_std": 2.3737566748887e-16,
+          "retention_mean": 1.0,
+          "retention_ci95": [
+            0.9999999999999999,
+            1.0
+          ],
+          "absolute_deviation_mean": 1.5987211554602254e-16,
+          "relative_bias_mean": -3.552713678800501e-17,
+          "relative_bias_abs_mean": 1.5987211554602254e-16,
+          "oracle_adjusted_retention": 1.0,
+          "oracle_mean": 1.0
+        },
+        "u_res": {
+          "baseline": 0.33295020844992185,
+          "baseline_degenerate": false,
+          "oos_mean": 0.3329501230628776,
+          "oos_std": 5.577747570009578e-07,
+          "retention_mean": 0.9999997435441036,
+          "retention_ci95": [
+            0.9999992791885609,
+            1.0000002078996462
+          ],
+          "absolute_deviation_mean": 4.93221906122665e-07,
+          "relative_bias_mean": -2.5645589651542537e-07,
+          "relative_bias_abs_mean": 1.481368365615092e-06,
+          "oracle_adjusted_retention": 0.9999996767948457,
+          "oracle_mean": 0.3329502306845518
+        },
+        "u_stab": {
+          "baseline": 0.7437888682383151,
+          "baseline_degenerate": false,
+          "oos_mean": 0.7436688950524808,
+          "oos_std": 0.0007315909277922091,
+          "retention_mean": 0.9998386999443558,
+          "retention_ci95": [
+            0.9995660598607927,
+            1.000111340027919
+          ],
+          "absolute_deviation_mean": 0.0006473997894602657,
+          "relative_bias_mean": -0.00016130005564432524,
+          "relative_bias_abs_mean": 0.0008704080110712738,
+          "oracle_adjusted_retention": 1.000000067471686,
+          "oracle_mean": 0.7436688455202609
+        },
+        "u_distract": {
+          "baseline": 0.0,
+          "baseline_degenerate": true,
+          "oos_mean": 0.0,
+          "oos_std": 0.0,
+          "retention_mean": null,
+          "retention_ci95": null,
+          "absolute_deviation_mean": 0.0,
+          "relative_bias_mean": null,
+          "relative_bias_abs_mean": null,
+          "oracle_adjusted_retention": 0.0,
+          "oracle_mean": 0.0
+        }
+      },
+      "decay_curves": {
+        "u_win": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030211975032822136,
+              0.039806969282102186
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.03540550734573362,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.9999999999999999
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039806969282102186,
+              0.049401963531382244
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.04427160934814215,
+            "mean_retention": 1.0000000000000002,
+            "mean_oracle_adjusted": 0.9999999999999999
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.049401963531382244,
+              0.0589969577806623
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.05477325453462059,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.9999999999999998
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.0589969577806623,
+              0.06859195202994235
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.06410452381672634,
+            "mean_retention": 0.9999999999999999,
+            "mean_oracle_adjusted": 0.9999999999999999
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06859195202994235,
+              0.0781869462792224
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.07327589779454104,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 1.0
+          }
+        ],
+        "u_res": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030211975032822136,
+              0.039806969282102186
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.03540550734573362,
+            "mean_retention": 0.9999996027565765,
+            "mean_oracle_adjusted": 0.9999992246380625
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039806969282102186,
+              0.049401963531382244
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.04427160934814215,
+            "mean_retention": 0.9999995492561473,
+            "mean_oracle_adjusted": 0.9999984170634211
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.049401963531382244,
+              0.0589969577806623
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.05477325453462059,
+            "mean_retention": 1.0000002215582662,
+            "mean_oracle_adjusted": 0.999999941292897
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.0589969577806623,
+              0.06859195202994235
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.06410452381672634,
+            "mean_retention": 0.9999991610549436,
+            "mean_oracle_adjusted": 0.9999988728103849
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06859195202994235,
+              0.0781869462792224
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.07327589779454104,
+            "mean_retention": 1.0000002523096438,
+            "mean_oracle_adjusted": 1.0000015912653604
+          }
+        ],
+        "u_stab": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030211975032822136,
+              0.039806969282102186
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.03540550734573362,
+            "mean_retention": 0.999753102448636,
+            "mean_oracle_adjusted": 1.0000001420293527
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039806969282102186,
+              0.049401963531382244
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.04427160934814215,
+            "mean_retention": 0.9997358868655203,
+            "mean_oracle_adjusted": 1.000000257447208
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.049401963531382244,
+              0.0589969577806623
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.05477325453462059,
+            "mean_retention": 1.0000709721263215,
+            "mean_oracle_adjusted": 1.0000000190866225
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.0589969577806623,
+              0.06859195202994235
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.06410452381672634,
+            "mean_retention": 0.9995508899035727,
+            "mean_oracle_adjusted": 1.0000001980190338
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06859195202994235,
+              0.0781869462792224
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.07327589779454104,
+            "mean_retention": 1.0001136576585805,
+            "mean_oracle_adjusted": 0.9999997691929966
+          }
+        ],
+        "u_distract": [
+          {
+            "bin": 0,
+            "dev_Q_range": [
+              0.030211975032822136,
+              0.039806969282102186
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.03540550734573362,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 1,
+            "dev_Q_range": [
+              0.039806969282102186,
+              0.049401963531382244
+            ],
+            "n": 7,
+            "mean_abs_dev_Q": 0.04427160934814215,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 2,
+            "dev_Q_range": [
+              0.049401963531382244,
+              0.0589969577806623
+            ],
+            "n": 9,
+            "mean_abs_dev_Q": 0.05477325453462059,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 3,
+            "dev_Q_range": [
+              0.0589969577806623,
+              0.06859195202994235
+            ],
+            "n": 12,
+            "mean_abs_dev_Q": 0.06410452381672634,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          },
+          {
+            "bin": 4,
+            "dev_Q_range": [
+              0.06859195202994235,
+              0.0781869462792224
+            ],
+            "n": 11,
+            "mean_abs_dev_Q": 0.07327589779454104,
+            "mean_retention": 1.0,
+            "mean_oracle_adjusted": 0.0
+          }
+        ]
+      },
+      "details": [
+        {
+          "ensemble": 0,
+          "dev_Q": -0.06601647716786307,
+          "dev_A": -0.001726803095276162,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329494786531155,
+          "u_stab": 0.7428387117303209,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329514928173959,
+          "oracle_u_stab": 0.7428379627444549,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 1,
+          "dev_Q": -0.03787075654533534,
+          "dev_A": -0.0026801493812117143,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329498951503924,
+          "u_stab": 0.743381149847742,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33295081546300476,
+          "oracle_u_stab": 0.7433808137394213,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 2,
+          "dev_Q": -0.03585136592560356,
+          "dev_A": 0.007971006353697564,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33294973250156473,
+          "u_stab": 0.7431889324592426,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33294997694194095,
+          "oracle_u_stab": 0.7431887988131199,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 3,
+          "dev_Q": -0.054344232273763504,
+          "dev_A": -0.0033353976885978653,
+          "u_win": 1.0,
+          "u_res": 0.3329498306559806,
+          "u_stab": 0.743238700897817,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33295250961095385,
+          "oracle_u_stab": 0.7432377648866056,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 4,
+          "dev_Q": 0.06600508927791471,
+          "dev_A": 0.015787836602429214,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295088022780295,
+          "u_stab": 0.744787862104446,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329472213516964,
+          "oracle_u_stab": 0.7447891825610972,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 5,
+          "dev_Q": -0.0661288860198963,
+          "dev_A": -0.008607801697210864,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329497799654364,
+          "u_stab": 0.7430423894798419,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329542217192134,
+          "oracle_u_stab": 0.7430408347688271,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 6,
+          "dev_Q": -0.03440447985678741,
+          "dev_A": 0.012634350537759938,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329498843521734,
+          "u_stab": 0.7432343508079559,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295158951841175,
+          "oracle_u_stab": 0.7432337074955645,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 7,
+          "dev_Q": 0.057729091750214456,
+          "dev_A": -0.022545544097945305,
+          "u_win": 1.0,
+          "u_res": 0.33295095387284956,
+          "u_stab": 0.7447377289650714,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33294894593286284,
+          "oracle_u_stab": 0.7447384671721444,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 8,
+          "dev_Q": 0.059073878689143156,
+          "dev_A": 0.0171957090728185,
+          "u_win": 0.9999999999999996,
+          "u_res": 0.33295034084332187,
+          "u_stab": 0.7440223883525517,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.33294757336197245,
+          "oracle_u_stab": 0.744023323748344,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 9,
+          "dev_Q": -0.04123147428009177,
+          "dev_A": -0.0019096169645904046,
+          "u_win": 1.0,
+          "u_res": 0.3329498845129485,
+          "u_stab": 0.7432781590160737,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329517218616803,
+          "oracle_u_stab": 0.7432774932939876,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 10,
+          "dev_Q": -0.0574935559289792,
+          "dev_A": -0.004696719368745209,
+          "u_win": 0.9999999999999994,
+          "u_res": 0.3329495568473806,
+          "u_stab": 0.7428456189676185,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.33295250600632414,
+          "oracle_u_stab": 0.7428445476358932,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 11,
+          "dev_Q": -0.03920810654449247,
+          "dev_A": -0.0008434861415231994,
+          "u_win": 1.0,
+          "u_res": 0.33295010463049324,
+          "u_stab": 0.7436872671585597,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329511652948185,
+          "oracle_u_stab": 0.7436869281083501,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 12,
+          "dev_Q": -0.04649698674725644,
+          "dev_A": -0.00013112589480486362,
+          "u_win": 1.0000000000000004,
+          "u_res": 0.3329498524744689,
+          "u_stab": 0.743298628501021,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33295123668581417,
+          "oracle_u_stab": 0.7432981238253911,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 13,
+          "dev_Q": 0.0781869462792224,
+          "dev_A": 0.03129294756169243,
+          "u_win": 1.0,
+          "u_res": 0.3329508407716626,
+          "u_stab": 0.7444495805775249,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329494261799514,
+          "oracle_u_stab": 0.7444500643744802,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 14,
+          "dev_Q": -0.07793205447527707,
+          "dev_A": 0.004509333366784854,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329490302044242,
+          "u_stab": 0.7422544886636443,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.332950917495421,
+          "oracle_u_stab": 0.742253722073544,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 15,
+          "dev_Q": 0.07162642352146542,
+          "dev_A": 0.013487088412080968,
+          "u_win": 1.0,
+          "u_res": 0.3329504313308821,
+          "u_stab": 0.7441878226515543,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33294721662483306,
+          "oracle_u_stab": 0.7441889365593761,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 16,
+          "dev_Q": 0.045847703001263285,
+          "dev_A": 0.01693616063257309,
+          "u_win": 1.0,
+          "u_res": 0.3329506049021813,
+          "u_stab": 0.7442763762069422,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.3329496093672171,
+          "oracle_u_stab": 0.7442767370586842,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 17,
+          "dev_Q": -0.06061427963684962,
+          "dev_A": 0.0192631053851589,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329488944310843,
+          "u_stab": 0.7420309588616375,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33295128466696233,
+          "oracle_u_stab": 0.7420299787648645,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 18,
+          "dev_Q": -0.06982174132611785,
+          "dev_A": 0.005104849366505452,
+          "u_win": 1.0,
+          "u_res": 0.3329494323267352,
+          "u_stab": 0.7427097049857954,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329531194611934,
+          "oracle_u_stab": 0.7427083718862105,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 19,
+          "dev_Q": -0.0460237833981505,
+          "dev_A": 0.00992078327705289,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.332949761873318,
+          "u_stab": 0.743138697681624,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329514108025925,
+          "oracle_u_stab": 0.7431380801012252,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 20,
+          "dev_Q": -0.07039723534033793,
+          "dev_A": -0.008855130889028225,
+          "u_win": 1.0,
+          "u_res": 0.3329498054871364,
+          "u_stab": 0.7434773738175156,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295081131855553,
+          "oracle_u_stab": 0.7434770710210336,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 21,
+          "dev_Q": 0.06213829375258606,
+          "dev_A": 0.01909829991364535,
+          "u_win": 1.0,
+          "u_res": 0.3329506631849152,
+          "u_stab": 0.7444466166080916,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33294776595049014,
+          "oracle_u_stab": 0.744447637805213,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 22,
+          "dev_Q": 0.0529743143968916,
+          "dev_A": 0.013134328686347828,
+          "u_win": 1.0,
+          "u_res": 0.33295079962765034,
+          "u_stab": 0.7444733337130874,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329490542396834,
+          "oracle_u_stab": 0.7444739501492931,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 23,
+          "dev_Q": 0.0343230295606336,
+          "dev_A": 0.010324641658777502,
+          "u_win": 1.0,
+          "u_res": 0.3329503254346208,
+          "u_stab": 0.7438864928620696,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33294911822600803,
+          "oracle_u_stab": 0.743886881636923,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 24,
+          "dev_Q": 0.07392673403291972,
+          "dev_A": 0.002580313104725817,
+          "u_win": 1.0,
+          "u_res": 0.3329509073482321,
+          "u_stab": 0.7447403717487242,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.3329482653246051,
+          "oracle_u_stab": 0.744741333026938,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 25,
+          "dev_Q": -0.06773716692389031,
+          "dev_A": -0.011392677454521492,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329497553944133,
+          "u_stab": 0.7431582085620795,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295212369337257,
+          "oracle_u_stab": 0.7431573687103601,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 26,
+          "dev_Q": 0.0731818302712709,
+          "dev_A": 0.02605489081027804,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33295073528082486,
+          "u_stab": 0.7443381456212508,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999996,
+          "oracle_u_res": 0.33294888138942447,
+          "oracle_u_stab": 0.7443387740888516,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 27,
+          "dev_Q": 0.04179208326363426,
+          "dev_A": -0.006995013022087001,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33295064840725497,
+          "u_stab": 0.7444161168692741,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999997,
+          "oracle_u_res": 0.3329483118994162,
+          "oracle_u_stab": 0.7444169504077314,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 28,
+          "dev_Q": 0.05778900562947542,
+          "dev_A": 0.016071565807390085,
+          "u_win": 1.0,
+          "u_res": 0.3329507568064656,
+          "u_stab": 0.7444148462222051,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329492529341529,
+          "oracle_u_stab": 0.7444153696776122,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 29,
+          "dev_Q": -0.052561611939335395,
+          "dev_A": -0.0037114165158515567,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329496902356985,
+          "u_stab": 0.7430471431738662,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999996,
+          "oracle_u_res": 0.33295218445176056,
+          "oracle_u_stab": 0.7430462412322436,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 30,
+          "dev_Q": -0.06930814223342519,
+          "dev_A": 0.010207060302214138,
+          "u_win": 1.0,
+          "u_res": 0.33294928074949254,
+          "u_stab": 0.742626979751687,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.33295012612419195,
+          "oracle_u_stab": 0.7426266001886959,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 31,
+          "dev_Q": 0.030211975032822136,
+          "dev_A": -0.006178643003645483,
+          "u_win": 0.9999999999999993,
+          "u_res": 0.3329505569708023,
+          "u_stab": 0.7442151924944069,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.33294963774551134,
+          "oracle_u_stab": 0.7442155287717099,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 32,
+          "dev_Q": 0.031303742501367804,
+          "dev_A": 0.00016432930122933158,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33295042184757273,
+          "u_stab": 0.7441122219423141,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33294930252771204,
+          "oracle_u_stab": 0.744112623693194,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 33,
+          "dev_Q": -0.03582173317415993,
+          "dev_A": 0.0058875716476272846,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329496911296773,
+          "u_stab": 0.7431107360343363,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999998,
+          "oracle_u_res": 0.3329508982439334,
+          "oracle_u_stab": 0.7431102714696385,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 34,
+          "dev_Q": 0.05243422968588196,
+          "dev_A": 0.013840648794267172,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.33295049519627745,
+          "u_stab": 0.7443960262632259,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33294665605853857,
+          "oracle_u_stab": 0.7443973911847203,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 35,
+          "dev_Q": -0.05079441268668461,
+          "dev_A": -0.0019335861472071982,
+          "u_win": 1.0,
+          "u_res": 0.3329499061506225,
+          "u_stab": 0.7433532990116204,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329516744802731,
+          "oracle_u_stab": 0.7433526709223554,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 36,
+          "dev_Q": 0.07679218067103533,
+          "dev_A": 0.009205776967272481,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.3329512026679646,
+          "u_stab": 0.744946835582265,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.3329493713410648,
+          "oracle_u_stab": 0.7449475055689885,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 37,
+          "dev_Q": -0.06652989724738068,
+          "dev_A": -0.023304019337345782,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.33294985957977463,
+          "u_stab": 0.743389244649867,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295131859584426,
+          "oracle_u_stab": 0.7433887516828024,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 38,
+          "dev_Q": -0.05952218215245553,
+          "dev_A": 0.00802220805565643,
+          "u_win": 1.0,
+          "u_res": 0.33294993571034415,
+          "u_stab": 0.7435346465028358,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000002,
+          "oracle_u_res": 0.33295171527496914,
+          "oracle_u_stab": 0.7435340795500879,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 39,
+          "dev_Q": -0.06423753170282498,
+          "dev_A": -0.003225563876670003,
+          "u_win": 0.9999999999999996,
+          "u_res": 0.3329498299910221,
+          "u_stab": 0.7433320296257995,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295166157053,
+          "oracle_u_stab": 0.7433314046481845,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 40,
+          "dev_Q": 0.03913454396049443,
+          "dev_A": -0.02109223246935727,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329506418994221,
+          "u_stab": 0.744443268515083,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329490923840389,
+          "oracle_u_stab": 0.7444438500742202,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 41,
+          "dev_Q": 0.05683883652035915,
+          "dev_A": 0.003398137728466865,
+          "u_win": 0.9999999999999999,
+          "u_res": 0.33295055056720957,
+          "u_stab": 0.7440682114279418,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329499322853753,
+          "oracle_u_stab": 0.7440683844696258,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 42,
+          "dev_Q": -0.033839098386350464,
+          "dev_A": 0.0008860776542860104,
+          "u_win": 0.9999999999999998,
+          "u_res": 0.3329497734686512,
+          "u_stab": 0.7431818101740392,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329510263829125,
+          "oracle_u_stab": 0.7431813335570736,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 43,
+          "dev_Q": -0.03749174931502264,
+          "dev_A": 0.0062109610359549015,
+          "u_win": 1.0,
+          "u_res": 0.3329498106786831,
+          "u_stab": 0.7432160921724185,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33295105509600775,
+          "oracle_u_stab": 0.7432156180000654,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 44,
+          "dev_Q": 0.0718792653930258,
+          "dev_A": 0.014166961788254648,
+          "u_win": 1.0,
+          "u_res": 0.33295040168727796,
+          "u_stab": 0.743895049546062,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33295025260564026,
+          "oracle_u_stab": 0.7438950624550178,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 45,
+          "dev_Q": 0.06536660197710131,
+          "dev_A": -0.0028114979814840135,
+          "u_win": 1.0,
+          "u_res": 0.33295047372809605,
+          "u_stab": 0.7443051700703798,
+          "u_distract": 0.0,
+          "oracle_u_win": 0.9999999999999999,
+          "oracle_u_res": 0.33294662691791294,
+          "oracle_u_stab": 0.7443065229458976,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 46,
+          "dev_Q": -0.041701192472448634,
+          "dev_A": 0.010558058297012413,
+          "u_win": 1.0000000000000004,
+          "u_res": 0.3329498757473519,
+          "u_stab": 0.7434512358835811,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.332951391124105,
+          "oracle_u_stab": 0.7434507335107272,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 47,
+          "dev_Q": -0.04680804227415014,
+          "dev_A": -0.00768042407059879,
+          "u_win": 1.0000000000000004,
+          "u_res": 0.33294978070511155,
+          "u_stab": 0.7432877526440189,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.3329504161947178,
+          "oracle_u_stab": 0.743287510863651,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 48,
+          "dev_Q": 0.07298232219585388,
+          "dev_A": -0.010277422255954082,
+          "u_win": 1.0000000000000004,
+          "u_res": 0.3329511491665418,
+          "u_stab": 0.744981107989106,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0000000000000004,
+          "oracle_u_res": 0.33294900132808447,
+          "oracle_u_stab": 0.7449819173887031,
+          "oracle_u_distract": 0.0
+        },
+        {
+          "ensemble": 49,
+          "dev_Q": -0.06588400125281024,
+          "dev_A": 0.01587735993529346,
+          "u_win": 1.0000000000000002,
+          "u_res": 0.3329492577665586,
+          "u_stab": 0.7425696752278963,
+          "u_distract": 0.0,
+          "oracle_u_win": 1.0,
+          "oracle_u_res": 0.3329506473544989,
+          "oracle_u_stab": 0.7425690976998969,
+          "oracle_u_distract": 0.0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "u_win": {
+      "baseline": 0.999999999999865,
+      "baseline_degenerate": false,
+      "oos_mean": 0.9999999999998651,
+      "oos_std": 4.957462887212655e-16,
+      "retention_mean": 1.0000000000000002,
+      "retention_ci95": [
+        1.0,
+        1.0000000000000004
+      ],
+      "absolute_deviation_mean": 4.063416270128073e-16,
+      "relative_bias_mean": 1.4432899320128985e-16,
+      "relative_bias_abs_mean": 4.0634162701286214e-16,
+      "oracle_adjusted_retention": 1.0000000000002227,
+      "oracle_mean": 0.9999999999996425
+    },
+    "u_res": {
+      "baseline": 0.38242454733312914,
+      "baseline_degenerate": false,
+      "oos_mean": 0.38243607456104295,
+      "oos_std": 0.0001327374138485176,
+      "retention_mean": 1.0000301424895295,
+      "retention_ci95": [
+        0.9999339328339706,
+        1.0001263521450883
+      ],
+      "absolute_deviation_mean": 0.0001241667641707067,
+      "relative_bias_mean": 3.0142489529444088e-05,
+      "relative_bias_abs_mean": 0.0003246830388807268,
+      "oracle_adjusted_retention": 0.9999994450292311,
+      "oracle_mean": 0.3824362878397097
+    },
+    "u_stab": {
+      "baseline": 0.7199694667104612,
+      "baseline_degenerate": false,
+      "oos_mean": 0.719999467590815,
+      "oos_std": 0.00030449977233830476,
+      "retention_mean": 1.00004166965648,
+      "retention_ci95": [
+        0.9999244382534448,
+        1.000158901059515
+      ],
+      "absolute_deviation_mean": 0.0002866263490431775,
+      "relative_bias_mean": 4.1669656479983754e-05,
+      "relative_bias_abs_mean": 0.0003981090341966482,
+      "oracle_adjusted_retention": 0.9999998438039781,
+      "oracle_mean": 0.7199995807836416
+    },
+    "u_distract": {
+      "baseline": 0.0,
+      "baseline_degenerate": true,
+      "oos_mean": 0.0,
+      "oos_std": 0.0,
+      "retention_mean": null,
+      "retention_ci95": null,
+      "absolute_deviation_mean": 0.0,
+      "relative_bias_mean": null,
+      "relative_bias_abs_mean": null,
+      "oracle_adjusted_retention": 0.0,
+      "oracle_mean": 0.0
+    }
+  },
+  "details": [
+    {
+      "ensemble": 0,
+      "dev_Q": 0.013616824174169317,
+      "dev_A": -0.00010239946097281849,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.38260046525956287,
+      "u_stab": 0.7203800019301013,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999991765,
+      "oracle_u_res": 0.382604512903136,
+      "oracle_u_stab": 0.7203823566435229,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 1,
+      "dev_Q": 0.016112237356834314,
+      "dev_A": 0.0005007247931177738,
+      "u_win": 0.9999999999998641,
+      "u_res": 0.38262324569384554,
+      "u_stab": 0.7203433784410636,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999993432,
+      "oracle_u_res": 0.38262855154359593,
+      "oracle_u_stab": 0.7203459543319464,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 2,
+      "dev_Q": 0.007998342879924403,
+      "dev_A": 0.0002781365625609544,
+      "u_win": 0.9999999999998653,
+      "u_res": 0.38248260358583486,
+      "u_stab": 0.7201209833378348,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995611,
+      "oracle_u_res": 0.3824836007324163,
+      "oracle_u_stab": 0.7201217098469348,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 3,
+      "dev_Q": 0.010131405740525734,
+      "dev_A": -0.0001247201783240448,
+      "u_win": 0.9999999999998644,
+      "u_res": 0.3825728256502503,
+      "u_stab": 0.7202875599342888,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999993708,
+      "oracle_u_res": 0.38257653930575974,
+      "oracle_u_stab": 0.7202895571949075,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 4,
+      "dev_Q": -0.015872995149303848,
+      "dev_A": 0.0003787334370854156,
+      "u_win": 0.999999999999865,
+      "u_res": 0.3823334133094322,
+      "u_stab": 0.7197117314517798,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000002,
+      "oracle_u_res": 0.3823321684188591,
+      "oracle_u_stab": 0.7197106817067067,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 5,
+      "dev_Q": -0.019723981790795153,
+      "dev_A": -0.0003488475843304861,
+      "u_win": 0.9999999999998654,
+      "u_res": 0.3823068198562103,
+      "u_stab": 0.7197207088375474,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38230443742380393,
+      "oracle_u_stab": 0.7197193588646188,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 6,
+      "dev_Q": 0.014833117555376418,
+      "dev_A": 0.0002549808642061946,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.38256812794159245,
+      "u_stab": 0.7202996963969015,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992799,
+      "oracle_u_res": 0.38257123070699933,
+      "oracle_u_stab": 0.7203015610487469,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 7,
+      "dev_Q": -0.00617957310126771,
+      "dev_A": 2.2428950737479747e-05,
+      "u_win": 0.9999999999998656,
+      "u_res": 0.3823201015591631,
+      "u_stab": 0.7197212560792645,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.3823175609725859,
+      "oracle_u_stab": 0.7197197039218362,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 8,
+      "dev_Q": -0.005166723968417775,
+      "dev_A": -0.0003765685412493863,
+      "u_win": 0.9999999999998654,
+      "u_res": 0.382353680909339,
+      "u_stab": 0.7198167197548898,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.3823519304158679,
+      "oracle_u_stab": 0.7198157416403532,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 9,
+      "dev_Q": -0.018853580653665936,
+      "dev_A": -0.0004889841309855536,
+      "u_win": 0.9999999999998657,
+      "u_res": 0.38229465459746714,
+      "u_stab": 0.7196993443906136,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000002,
+      "oracle_u_res": 0.3822918769244785,
+      "oracle_u_stab": 0.7196977946868783,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 10,
+      "dev_Q": -0.007190396841695423,
+      "dev_A": -0.00014063233119188112,
+      "u_win": 0.9999999999998656,
+      "u_res": 0.38233344858482454,
+      "u_stab": 0.719755080413996,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000004,
+      "oracle_u_res": 0.38233136308316096,
+      "oracle_u_stab": 0.7197537995289403,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 11,
+      "dev_Q": 0.008271399353047992,
+      "dev_A": 9.890318894351102e-05,
+      "u_win": 0.999999999999865,
+      "u_res": 0.38249365970043825,
+      "u_stab": 0.7201490228570209,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995293,
+      "oracle_u_res": 0.3824949260456111,
+      "oracle_u_stab": 0.7201499225316963,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 12,
+      "dev_Q": 0.014932716653139555,
+      "dev_A": 0.0007950540876543455,
+      "u_win": 0.9999999999998653,
+      "u_res": 0.38246727330535857,
+      "u_stab": 0.7200763955337683,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995808,
+      "oracle_u_res": 0.3824676882358477,
+      "oracle_u_stab": 0.720076740973747,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 13,
+      "dev_Q": -0.005339281692936182,
+      "dev_A": -0.0001114368139229216,
+      "u_win": 0.9999999999998651,
+      "u_res": 0.38237010891584866,
+      "u_stab": 0.7198319631662189,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999999999,
+      "oracle_u_res": 0.38236897426096084,
+      "oracle_u_stab": 0.7198312150923225,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 14,
+      "dev_Q": -0.013644400334050122,
+      "dev_A": -0.0002631289451431873,
+      "u_win": 0.9999999999998653,
+      "u_res": 0.3823119223877515,
+      "u_stab": 0.7197071814624578,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999999999,
+      "oracle_u_res": 0.3823095355632072,
+      "oracle_u_stab": 0.7197057184010007,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 15,
+      "dev_Q": -0.011079779330880446,
+      "dev_A": -0.0005806202248405945,
+      "u_win": 0.9999999999998652,
+      "u_res": 0.38234058645448343,
+      "u_stab": 0.7197642281819289,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.3823389687235865,
+      "oracle_u_stab": 0.7197631508592367,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 16,
+      "dev_Q": -0.01764092732263811,
+      "dev_A": -0.000285117627379497,
+      "u_win": 0.9999999999998657,
+      "u_res": 0.38228664357375675,
+      "u_stab": 0.7196396177108977,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000002,
+      "oracle_u_res": 0.38228379292508885,
+      "oracle_u_stab": 0.7196378032909712,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 17,
+      "dev_Q": -0.015102203333579922,
+      "dev_A": -0.0003751860325495321,
+      "u_win": 0.9999999999998659,
+      "u_res": 0.38227880739799647,
+      "u_stab": 0.7196828387434286,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000002,
+      "oracle_u_res": 0.38227530734645865,
+      "oracle_u_stab": 0.7196809672415536,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 18,
+      "dev_Q": 0.011922134349813596,
+      "dev_A": -4.027996480390761e-05,
+      "u_win": 0.9999999999998649,
+      "u_res": 0.38256783658010673,
+      "u_stab": 0.720305730142591,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992811,
+      "oracle_u_res": 0.3825710519514284,
+      "oracle_u_stab": 0.7203076134294143,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 19,
+      "dev_Q": 0.01661441712784073,
+      "dev_A": 0.0004712793036774354,
+      "u_win": 0.999999999999865,
+      "u_res": 0.3825655625377907,
+      "u_stab": 0.7203232743926169,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999991448,
+      "oracle_u_res": 0.38256814995727445,
+      "oracle_u_stab": 0.7203249756967365,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 20,
+      "dev_Q": 0.014367029768675543,
+      "dev_A": -0.0004463753351050398,
+      "u_win": 0.9999999999998641,
+      "u_res": 0.3826407864026722,
+      "u_stab": 0.7204899663876385,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.999999999998998,
+      "oracle_u_res": 0.38264580084016875,
+      "oracle_u_stab": 0.7204929658922119,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 21,
+      "dev_Q": -0.014717363121992788,
+      "dev_A": -0.00041909280115362546,
+      "u_win": 0.9999999999998659,
+      "u_res": 0.3822407642260631,
+      "u_stab": 0.7195195906897212,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000004,
+      "oracle_u_res": 0.3822366840553233,
+      "oracle_u_stab": 0.7195169271344221,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 22,
+      "dev_Q": 0.01198064656067932,
+      "dev_A": -0.0003095474847199936,
+      "u_win": 0.9999999999998652,
+      "u_res": 0.38254455041869484,
+      "u_stab": 0.7202900194945694,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992337,
+      "oracle_u_res": 0.38254674955415047,
+      "oracle_u_stab": 0.7202915565502427,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 23,
+      "dev_Q": 0.011270470809826572,
+      "dev_A": 0.0001422708279357754,
+      "u_win": 0.9999999999998652,
+      "u_res": 0.38253826986186035,
+      "u_stab": 0.7202594458562861,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999993031,
+      "oracle_u_res": 0.382540449558888,
+      "oracle_u_stab": 0.7202608800280218,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 24,
+      "dev_Q": 0.010743651193530268,
+      "dev_A": 0.00016659854784983885,
+      "u_win": 0.999999999999865,
+      "u_res": 0.38251179008939334,
+      "u_stab": 0.7201830701381647,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999994285,
+      "oracle_u_res": 0.3825133955117055,
+      "oracle_u_stab": 0.7201841173306116,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 25,
+      "dev_Q": -0.015610758682458425,
+      "dev_A": -0.00019795643883353808,
+      "u_win": 0.9999999999998658,
+      "u_res": 0.38222044417064627,
+      "u_stab": 0.7195364067166794,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999999999,
+      "oracle_u_res": 0.3822154233401502,
+      "oracle_u_stab": 0.719533573450756,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 26,
+      "dev_Q": -0.01777932377331448,
+      "dev_A": -0.0005778200122471544,
+      "u_win": 0.9999999999998656,
+      "u_res": 0.38230261973733515,
+      "u_stab": 0.719714449250317,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000002,
+      "oracle_u_res": 0.38230011826038646,
+      "oracle_u_stab": 0.7197130261817053,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 27,
+      "dev_Q": -0.00982071898436554,
+      "dev_A": 8.293364456399277e-05,
+      "u_win": 0.9999999999998652,
+      "u_res": 0.38234186818983057,
+      "u_stab": 0.7197785337174825,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.3823401800943924,
+      "oracle_u_stab": 0.7197775026839466,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 28,
+      "dev_Q": 0.005930049237157786,
+      "dev_A": 5.7587910109430096e-05,
+      "u_win": 0.9999999999998651,
+      "u_res": 0.38249539826667134,
+      "u_stab": 0.7201529517065242,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995011,
+      "oracle_u_res": 0.38249674606637246,
+      "oracle_u_stab": 0.7201538554199616,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 29,
+      "dev_Q": 0.01063419261464471,
+      "dev_A": 0.00026279783552371483,
+      "u_win": 0.9999999999998644,
+      "u_res": 0.38254162192244534,
+      "u_stab": 0.720221241129112,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999994857,
+      "oracle_u_res": 0.38254447698775834,
+      "oracle_u_stab": 0.7202228443206642,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 30,
+      "dev_Q": 0.01507469241120829,
+      "dev_A": 1.335278036890264e-05,
+      "u_win": 0.9999999999998641,
+      "u_res": 0.3826122488840876,
+      "u_stab": 0.7203534143937911,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992581,
+      "oracle_u_res": 0.38261695998342554,
+      "oracle_u_stab": 0.7203558557220137,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 31,
+      "dev_Q": -0.01318031457768809,
+      "dev_A": 0.00010833756924902294,
+      "u_win": 0.9999999999998661,
+      "u_res": 0.3822412667553681,
+      "u_stab": 0.7195933398234688,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38223640383613267,
+      "oracle_u_stab": 0.719590661270255,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 32,
+      "dev_Q": -0.008377393922517684,
+      "dev_A": -0.0003316004283216156,
+      "u_win": 0.9999999999998657,
+      "u_res": 0.3823009501497748,
+      "u_stab": 0.7197086293297649,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38229772927463235,
+      "oracle_u_stab": 0.7197068252164196,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 33,
+      "dev_Q": -0.01330264497852951,
+      "dev_A": 0.000164373367689985,
+      "u_win": 0.9999999999998652,
+      "u_res": 0.38227732746889154,
+      "u_stab": 0.7196056013247923,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999999997,
+      "oracle_u_res": 0.38227426540461484,
+      "oracle_u_stab": 0.7196035462633643,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 34,
+      "dev_Q": -0.01011426115503744,
+      "dev_A": -0.0001960208479725445,
+      "u_win": 0.9999999999998657,
+      "u_res": 0.3822904847744749,
+      "u_stab": 0.7196362394176354,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000004,
+      "oracle_u_res": 0.3822875618500514,
+      "oracle_u_stab": 0.7196343278322527,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 35,
+      "dev_Q": 0.014901178667165671,
+      "dev_A": 0.0002450880922347243,
+      "u_win": 0.999999999999865,
+      "u_res": 0.3825768497341921,
+      "u_stab": 0.7203509422586227,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999991437,
+      "oracle_u_res": 0.38257984528236844,
+      "oracle_u_stab": 0.7203528816798104,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 36,
+      "dev_Q": 0.006449905801016231,
+      "dev_A": 0.0001888559797813827,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.3825039789149701,
+      "u_stab": 0.7201357256971203,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995872,
+      "oracle_u_res": 0.38250587817335047,
+      "oracle_u_stab": 0.720136737707443,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 37,
+      "dev_Q": 0.010563986970072436,
+      "dev_A": 0.0003865249900083523,
+      "u_win": 0.9999999999998651,
+      "u_res": 0.38250993240177616,
+      "u_stab": 0.7201932492912162,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999994487,
+      "oracle_u_res": 0.3825115252570823,
+      "oracle_u_stab": 0.7201943678218398,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 38,
+      "dev_Q": 0.010386553554107558,
+      "dev_A": 2.3409582823069597e-05,
+      "u_win": 0.9999999999998651,
+      "u_res": 0.38248812092059353,
+      "u_stab": 0.7201078106632783,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995852,
+      "oracle_u_res": 0.38248931373413986,
+      "oracle_u_stab": 0.7201085091308804,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 39,
+      "dev_Q": 0.01552110916834959,
+      "dev_A": 0.0002164632321614568,
+      "u_win": 0.9999999999998646,
+      "u_res": 0.38255604400155196,
+      "u_stab": 0.7202637280894105,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999993237,
+      "oracle_u_res": 0.3825588837436731,
+      "oracle_u_stab": 0.7202653438983454,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 40,
+      "dev_Q": -0.015426323361012795,
+      "dev_A": -0.0006838775854680762,
+      "u_win": 0.9999999999998659,
+      "u_res": 0.3822323830165508,
+      "u_stab": 0.7195284863635739,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0000000000000004,
+      "oracle_u_res": 0.38222788213619485,
+      "oracle_u_stab": 0.7195257699135131,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 41,
+      "dev_Q": -0.0091158018166686,
+      "dev_A": -0.00012419784707290438,
+      "u_win": 0.9999999999998651,
+      "u_res": 0.3823569336752386,
+      "u_stab": 0.7198095762085861,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38235564068148403,
+      "oracle_u_stab": 0.7198087505930493,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 42,
+      "dev_Q": -0.00871395375064743,
+      "dev_A": 9.008419156156244e-05,
+      "u_win": 0.9999999999998659,
+      "u_res": 0.3822908736749828,
+      "u_stab": 0.7196858122426562,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38228751726966964,
+      "oracle_u_stab": 0.719683940489988,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 43,
+      "dev_Q": -0.010352693563661308,
+      "dev_A": 0.00016650529188727559,
+      "u_win": 0.9999999999998654,
+      "u_res": 0.3823224968701175,
+      "u_stab": 0.7197147623456761,
+      "u_distract": 0.0,
+      "oracle_u_win": 1.0,
+      "oracle_u_res": 0.38232040996938205,
+      "oracle_u_stab": 0.7197133774442435,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 44,
+      "dev_Q": 0.013793761729763987,
+      "dev_A": -0.00018356477321906928,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.3825919470356131,
+      "u_stab": 0.720378252949565,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999990736,
+      "oracle_u_res": 0.38259539727406666,
+      "oracle_u_stab": 0.7203803649839562,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 45,
+      "dev_Q": 0.007609470250240502,
+      "dev_A": 0.00035743733984808235,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.3825271144433531,
+      "u_stab": 0.7201940691611435,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999994985,
+      "oracle_u_res": 0.38252956086103734,
+      "oracle_u_stab": 0.7201954306120302,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 46,
+      "dev_Q": 0.016095344869777373,
+      "dev_A": 0.0002934368902367812,
+      "u_win": 0.999999999999865,
+      "u_res": 0.3825611152333964,
+      "u_stab": 0.7202853911315148,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992157,
+      "oracle_u_res": 0.3825637998619539,
+      "oracle_u_stab": 0.7202869960821316,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 47,
+      "dev_Q": 0.005818795396039578,
+      "dev_A": 0.00015216609525683933,
+      "u_win": 0.9999999999998649,
+      "u_res": 0.3824992925351951,
+      "u_stab": 0.7201525759516969,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999995478,
+      "oracle_u_res": 0.38250093309708955,
+      "oracle_u_stab": 0.7201536036207898,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 48,
+      "dev_Q": 0.012648239651018689,
+      "dev_A": 0.0003189698095246718,
+      "u_win": 0.9999999999998648,
+      "u_res": 0.38257902658576104,
+      "u_stab": 0.7203282477974625,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999992214,
+      "oracle_u_res": 0.3825824118003804,
+      "oracle_u_stab": 0.7203302309293989,
+      "oracle_u_distract": 0.0
+    },
+    {
+      "ensemble": 49,
+      "dev_Q": 0.014425002301533874,
+      "dev_A": 0.000410768959521135,
+      "u_win": 0.9999999999998642,
+      "u_res": 0.38263543988959126,
+      "u_stab": 0.7204651368540768,
+      "u_distract": 0.0,
+      "oracle_u_win": 0.9999999999990072,
+      "oracle_u_res": 0.3826402807853313,
+      "oracle_u_stab": 0.7204679420457349,
+      "oracle_u_distract": 0.0
+    }
+  ]
+}

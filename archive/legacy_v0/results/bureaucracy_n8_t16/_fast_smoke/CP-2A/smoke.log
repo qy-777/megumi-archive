@@ -1,0 +1,12 @@
+{
+  "STATUS": "PASS",
+  "n_trajectories": 729,
+  "n_infosets": 91,
+  "max_policy_abs_error": 0.0,
+  "max_utility_abs_error": 0.0,
+  "tabular_exploitability_max": 1.1102230246251565e-16
+}
+anchor 0 {'u_merit_promo': 0.57505, 'u_res': 0.47419, 'u_trust': 0.71877, 'u_escalation': 0.25048, 'u_conceal': 0.04508, 'simultaneous_collision_rate': 0.06655, 'miscoordination_rate': 0.44533, 'policy_entropy_mean': 0.50405, 'fuse_trigger_rate': 0.03612, 'mask_rate': 0.31498, 'lock_rate': 0.42516, 'exit_rate': 0.0, 'contact_only': 0.08003, 'full_content': 0.40039, 'wrong_source': 0.02002, 'honest_rate': 0.61712, 'flow_value': 0.5792, 'cvar_u_merit_promo': 0.44371, 'cvar_u_res': 0.39361, 'cvar_u_trust': 0.65233, 'cvar_u_escalation': 0.1244, 'mc_se': 0.0003, 'nr_drop': 0.99371} {'u_conceal': 0.045082712173461915, 'fuse_trigger_rate': 0.0361175537109375}
+anchor 1 {'u_merit_promo': 0.57721, 'u_res': 0.4114, 'u_trust': 0.68223, 'u_escalation': 0.23683, 'u_conceal': 0.41281, 'simultaneous_collision_rate': 0.06139, 'miscoordination_rate': 0.44183, 'policy_entropy_mean': 0.55653, 'fuse_trigger_rate': 0.38217, 'mask_rate': 0.31498, 'lock_rate': 0.42603, 'exit_rate': 0.0, 'contact_only': 0.08003, 'full_content': 0.40799, 'wrong_source': 0.02039, 'honest_rate': 0.28463, 'flow_value': 0.58152, 'cvar_u_merit_promo': 0.44464, 'cvar_u_res': 0.33703, 'cvar_u_trust': 0.60344, 'cvar_u_escalation': 0.11281, 'mc_se': 0.0003, 'nr_drop': 0.99089} {}
+local [0.27547685 0.01094903 0.11102509 0.03663219]
+stress [0.25852969 0.0133346  0.10868396 0.04053203]

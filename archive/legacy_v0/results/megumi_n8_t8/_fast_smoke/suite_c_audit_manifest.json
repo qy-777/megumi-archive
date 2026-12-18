@@ -1,0 +1,425 @@
+{
+  "STATUS": "PASS",
+  "design_matrix_X": [
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      1,
+      1,
+      -1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      -1,
+      1,
+      1
+    ],
+    [
+      -1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      1,
+      1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      1,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "alias_check": {
+    "pairs": [
+      "C1*C2",
+      "C1*C3",
+      "C1*C4",
+      "C1*C5",
+      "C2*C3",
+      "C2*C4",
+      "C2*C5",
+      "C3*C4",
+      "C3*C5",
+      "C4*C5"
+    ],
+    "inner_products": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "max_abs": 0.0,
+    "resolution_iv_or_better": true,
+    "nonzero": []
+  },
+  "alias_gate": {
+    "STATUS": "PASS",
+    "gate": "resolution_iv_v",
+    "max_abs_inner_product": 0.0,
+    "diagnostics": {
+      "nonzero": []
+    }
+  },
+  "n_rows": 16,
+  "n_csv_rows": 160,
+  "per_batch": [
+    {
+      "chunk": 0,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "C": 80,
+      "L": 131072,
+      "iterations": 4,
+      "mc_standard_error": 0.0016157817372289128,
+      "mc_standard_error_detail": {
+        "max": 0.0016157817372289128,
+        "per_run_max": [
+          0.001471655272735033,
+          0.0016157817372289128,
+          0.001583535512604412,
+          0.0013938888415777535,
+          0.0014029292271861558,
+          0.0015644798008456408,
+          0.001352473307148654,
+          0.0015725035092465142
+        ],
+        "n_per_run": [
+          16156,
+          16217,
+          16374,
+          16363,
+          16442,
+          16438,
+          16636,
+          16446
+        ],
+        "trajectories": 131072,
+        "definition": "std(trajectory utility within row)/sqrt(n_row)"
+      },
+      "exploitability_estimate": 0.07653965776680366,
+      "n_infosets_visited": 1175,
+      "normalized_regret_drop": 0.9106738304636628,
+      "normalized_regret_first": 0.003469836281765497,
+      "normalized_regret_last": 0.00030994718396831853,
+      "peak_memory_bytes": 2911217664
+    },
+    {
+      "chunk": 1,
+      "rows": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "C": 80,
+      "L": 131072,
+      "iterations": 4,
+      "mc_standard_error": 0.0016412655026429002,
+      "mc_standard_error_detail": {
+        "max": 0.0016412655026429002,
+        "per_run_max": [
+          0.0013989506842955748,
+          0.0016412655026429002,
+          0.0014375648836193477,
+          0.001396907830407338,
+          0.0013826881905990482,
+          0.0015403307325751988,
+          0.0013947253514903508,
+          0.001547562281847509
+        ],
+        "n_per_run": [
+          16352,
+          16339,
+          16493,
+          16329,
+          16206,
+          16497,
+          16402,
+          16454
+        ],
+        "trajectories": 131072,
+        "definition": "std(trajectory utility within row)/sqrt(n_row)"
+      },
+      "exploitability_estimate": 0.06700334663869312,
+      "n_infosets_visited": 1233,
+      "normalized_regret_drop": 0.9178545750625514,
+      "normalized_regret_first": 0.003562115119219102,
+      "normalized_regret_last": 0.00029261146014436344,
+      "peak_memory_bytes": 2911217664
+    }
+  ],
+  "max_mc_standard_error": 0.0016412655026429002,
+  "max_exploitability_estimate": 0.07653965776680366,
+  "max_batch_gpu_peak_bytes": 2911217664,
+  "factors": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "factor_levels": {
+    "C1": [
+      "0.0",
+      "1.0"
+    ],
+    "C2": [
+      "0.0",
+      "1.0"
+    ],
+    "C3": [
+      "[10.56, 13.200000000000001]",
+      "[20.16, 25.200000000000003]"
+    ],
+    "C4": [
+      "0.0",
+      "0.275"
+    ],
+    "C5": [
+      "0.0",
+      "0.35"
+    ]
+  },
+  "interactions": [
+    "C1*C3",
+    "C3*C5"
+  ],
+  "iterations": 4,
+  "trajectories": 65536,
+  "ensembles": 10,
+  "device": "cuda",
+  "factor_param_mapping": {
+    "C1": "a4_on",
+    "C2": "res_dim",
+    "C3": "budget",
+    "C4": "premium",
+    "C5": "fatigue"
+  },
+  "factor_semantics": {
+    "C1": "原生复合行动 a4: 禁用强制单选互斥 vs 允许双线兼顾",
+    "C2": "资源维度结构: 1D 通用标量预算 vs 2D 线性无关 (time,energy)",
+    "C3": "预算松紧度: 0.55*C_max vs 1.05*C_max",
+    "C4": "多线切换拥堵溢价: 线性成本 0% vs 复合行动溢价 27.5%",
+    "C5": "疲劳斜率: 静态成本 vs 连续高强度动作次期全维成本递增"
+  },
+  "train_trajectories_per_iteration": 8192,
+  "min_normalized_regret_drop": 0.9106738304636628,
+  "suite": "suite_c",
+  "master_seed": 20261215,
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "phase2_u_stab_band": [
+      0.55,
+      0.85
+    ],
+    "phase2_normalized_regret_drop_min": 0.85,
+    "phase2_min_solve_iterations": 120,
+    "phase2_min_anchor_iterations": 160,
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "engine_and_script_sha256": {
+    "core/channel.py": "eed4c7af804d2f978c8c16dfd57facf15dc2c07e71d694bf5cd5b7398b4d99a6",
+    "core/efg_compiler.py": "be3aea1394252f76bf4bf905082186a38957a466d9039796b4376578734a1bdb",
+    "solvers/batched_cfr.py": "9faa1d0fd312c1b9e3adc0134c23e498d2474e00fea155c9b447d8f68e421782",
+    "experiments/orthogonal.py": "93bddd10bb8b8f739ba4b780789691710b1cf738984e698e2480c20e19bf34ce",
+    "scenarios/megumi_n4_t4.py": "39d569e8fa6bee23cff9bdae16a6edf8d49d5e3095964186860d45821d49df14",
+    "experiments/run_megumi_l32.py": "17b126cc86f523149898c78998c708ce741638cfa0e410fd0b6db6f3acc6a982",
+    "experiments/_academic_gates.py": "8237e41899f37be87cab88bf3ff013abb27fd8dfd88c0eabde5f0232dc5fd62c",
+    "experiments/_suite_common.py": "93a8f65a89f64de194c7a1195c94060399f00d067d6d17bad5f648cb8df4aa56",
+    "solvers/mccfr_trajectory.py": "43be897fbb813456ec4813d3c4b66beec1851a8c864a8210adbea2e66706f8cf",
+    "experiments/n8_trajectory_env.py": "7816e8b6b8c23c35dc83dcd7e67610b045d0dbc697e345048c78797756560b0c",
+    "experiments/run_megumi_n8_t8.py": "fa13dbe49d7ab21c36a8a7d98302de6ab4c71f7d5972d72594d2d540a61b0f1e"
+  }
+}

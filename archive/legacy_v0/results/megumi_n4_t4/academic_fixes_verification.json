@@ -1,0 +1,203 @@
+{
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "n8_self_check": {
+    "cost_rank": 2,
+    "suitor_tables_identical": true,
+    "tie_symmetric": true,
+    "d_response_non_dominated": true,
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "fix3_anova_fuse": [
+      1e-06,
+      0.0001
+    ],
+    "fix4_oos_bands": [
+      [
+        0.005,
+        0.02
+      ],
+      [
+        0.03,
+        0.08
+      ]
+    ],
+    "gate_rejects_u_win_ceiling": "FAILED",
+    "gate_rejects_u_distract_floor": "FAILED",
+    "gate_accepts_balanced": "PASS",
+    "anova_degenerate": "DEGENERATE",
+    "anova_negligible": "NEGLIGIBLE",
+    "anova_ok": "OK",
+    "oos_local_pass": "PASS",
+    "oos_pseudo_reject": "FAILED",
+    "stress_pass": "PASS",
+    "bystander_states": [
+      "UNDISCOVERED",
+      "CONTACT_ONLY",
+      "FULL_CONTENT"
+    ],
+    "fuse_triggered": true,
+    "theory_Q": 0.6501698075767584
+  },
+  "suite_anova_fuse": [
+    {
+      "suite": "suite_a_anova_dealiased.md",
+      "source_csv": "suite_a_dealiased_results.csv",
+      "degenerate_dvs": [],
+      "negligible_terms": 1,
+      "suppressed_F_p": 1,
+      "fuse_leaks": [],
+      "status": "PASS"
+    },
+    {
+      "suite": "suite_b_anova.md",
+      "source_csv": "suite_b_results.csv",
+      "degenerate_dvs": [],
+      "negligible_terms": 2,
+      "suppressed_F_p": 2,
+      "fuse_leaks": [],
+      "status": "PASS"
+    },
+    {
+      "suite": "suite_c_anova.md",
+      "source_csv": "suite_c_results.csv",
+      "degenerate_dvs": [
+        "u_win",
+        "u_distract"
+      ],
+      "negligible_terms": 22,
+      "suppressed_F_p": 22,
+      "fuse_leaks": [],
+      "status": "PASS"
+    },
+    {
+      "suite": "suite_d_anova.md",
+      "source_csv": "suite_d_results.csv",
+      "degenerate_dvs": [
+        "u_win",
+        "u_distract"
+      ],
+      "negligible_terms": 16,
+      "suppressed_F_p": 16,
+      "fuse_leaks": [],
+      "status": "PASS"
+    }
+  ],
+  "generalization_two_tier": {
+    "status": "PASS",
+    "tiers": {
+      "local": {
+        "band": [
+          0.005,
+          0.02
+        ],
+        "concentration": 45.0,
+        "purpose": "局部切空间稳健性"
+      },
+      "stress": {
+        "band": [
+          0.03,
+          0.08
+        ],
+        "concentration": 12.0,
+        "purpose": "中度分布偏移，真实性能衰减曲线"
+      }
+    },
+    "arms": [
+      {
+        "name": "anchor__local",
+        "tier": "local",
+        "band": [
+          0.005,
+          0.02
+        ],
+        "realized_abs_dev_Q": [
+          0.005166723968417775,
+          0.019723981790795153
+        ],
+        "gate": "PASS"
+      },
+      {
+        "name": "anchor__stress",
+        "tier": "stress",
+        "band": [
+          0.03,
+          0.08
+        ],
+        "realized_abs_dev_Q": [
+          0.030547038734624277,
+          0.07622842157779453
+        ],
+        "gate": "PASS"
+      },
+      {
+        "name": "L02_orthogonal_corner__local",
+        "tier": "local",
+        "band": [
+          0.005,
+          0.02
+        ],
+        "realized_abs_dev_Q": [
+          0.005350107011673266,
+          0.019811497627080232
+        ],
+        "gate": "PASS"
+      },
+      {
+        "name": "L02_orthogonal_corner__stress",
+        "tier": "stress",
+        "band": [
+          0.03,
+          0.08
+        ],
+        "realized_abs_dev_Q": [
+          0.030211975032822136,
+          0.0781869462792224
+        ],
+        "gate": "PASS"
+      }
+    ],
+    "decay_curves_present": true,
+    "seed_step2_range": "10000..14375（与本步不重叠）"
+  },
+  "status": {
+    "STATUS": "PASS"
+  }
+}

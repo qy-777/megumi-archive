@@ -1,0 +1,30 @@
+{
+  "prior_stickiness": {
+    "levels": [
+      0.1,
+      0.75
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.10255610942840576,
+      2.0
+    ],
+    "wired": true
+  },
+  "vis_asymmetry": {
+    "levels": [
+      -0.3,
+      0.3
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.1982594132423401,
+      22.0
+    ],
+    "wired": true
+  }
+}

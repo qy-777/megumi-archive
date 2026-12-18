@@ -1,0 +1,1500 @@
+{
+  "STATUS": "PASS",
+  "device": "cuda",
+  "N": 8,
+  "T": 8,
+  "K": 4,
+  "engine": "VectorMCCFR (solvers/mccfr_trajectory.py)",
+  "trajectories": 65536,
+  "iterations": 160,
+  "n_infosets_visited": 783,
+  "infoset_encoding": "bounded sufficient statistic Phi_it",
+  "infoset_code_space": 17280,
+  "adaptive_players": 8,
+  "shared_strategy_groups": [
+    "A/R1/R2",
+    "M",
+    "D1..D4"
+  ],
+  "mc_standard_error": 0.000674032579819719,
+  "mc_standard_error_detail": {
+    "max": 0.000674032579819719,
+    "per_run_max": [
+      0.000674032579819719
+    ],
+    "n_per_run": [
+      65536
+    ],
+    "trajectories": 65536,
+    "definition": "std(trajectory utility within row)/sqrt(n_row)"
+  },
+  "exploitability_estimate": 0.24418704690520623,
+  "exploitability_note": "mean max cumulative counterfactual regret (sampled proxy); N=8 轨迹引擎不做树枚举，故不是精确 CFR+ exploitability 证书，不套用 1e-4 断言",
+  "normalized_regret_definition": "sum(max(R,0)) / cumulative (config,group,infoset,action) visits",
+  "normalized_regret_trace": [
+    {
+      "iteration": 1,
+      "normalized_regret": 0.0014615167079351748,
+      "instantaneous_normalized_regret": 0.0030985765108226494,
+      "cumulative_positive_regret": 59.863724357024765,
+      "cumulative_visits": 40960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 2,
+      "normalized_regret": 0.000944709269893524,
+      "instantaneous_normalized_regret": 0.0013534803762538575,
+      "cumulative_positive_regret": 77.39058338967749,
+      "cumulative_visits": 81920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 3,
+      "normalized_regret": 0.0007119309988865261,
+      "instantaneous_normalized_regret": 0.0011992716503904574,
+      "cumulative_positive_regret": 87.48208114317632,
+      "cumulative_visits": 122880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 4,
+      "normalized_regret": 0.0005618749723072449,
+      "instantaneous_normalized_regret": 0.0010717054191290189,
+      "cumulative_positive_regret": 92.057595462819,
+      "cumulative_visits": 163840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 5,
+      "normalized_regret": 0.0004611547666221914,
+      "instantaneous_normalized_regret": 0.0009121242715794699,
+      "cumulative_positive_regret": 94.4444962042248,
+      "cumulative_visits": 204800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 6,
+      "normalized_regret": 0.0003821593598076026,
+      "instantaneous_normalized_regret": 0.0008036546381067031,
+      "cumulative_positive_regret": 93.9194842663164,
+      "cumulative_visits": 245760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 7,
+      "normalized_regret": 0.0003233923102182783,
+      "instantaneous_normalized_regret": 0.0007952395049748703,
+      "cumulative_positive_regret": 92.72304318578475,
+      "cumulative_visits": 286720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 8,
+      "normalized_regret": 0.00039443240001526945,
+      "instantaneous_normalized_regret": 0.0024093625730171667,
+      "cumulative_positive_regret": 129.2476088370035,
+      "cumulative_visits": 327680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 9,
+      "normalized_regret": 0.0003648919017117132,
+      "instantaneous_normalized_regret": 0.0013425942510209687,
+      "cumulative_positive_regret": 134.51375064700596,
+      "cumulative_visits": 368640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 10,
+      "normalized_regret": 0.0003268523350129159,
+      "instantaneous_normalized_regret": 0.00115572232665444,
+      "cumulative_positive_regret": 133.87871642129033,
+      "cumulative_visits": 409600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 11,
+      "normalized_regret": 0.00029242505529032567,
+      "instantaneous_normalized_regret": 0.000979632265304141,
+      "cumulative_positive_regret": 131.75503291160913,
+      "cumulative_visits": 450560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 12,
+      "normalized_regret": 0.0002563036616257807,
+      "instantaneous_normalized_regret": 0.0009039882717313315,
+      "cumulative_positive_regret": 125.97837576230371,
+      "cumulative_visits": 491520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 13,
+      "normalized_regret": 0.0002323907297987577,
+      "instantaneous_normalized_regret": 0.0009047902486613125,
+      "cumulative_positive_regret": 123.7434158032425,
+      "cumulative_visits": 532480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 14,
+      "normalized_regret": 0.0002097544066517294,
+      "instantaneous_normalized_regret": 0.0008716584316189558,
+      "cumulative_positive_regret": 120.2815669503677,
+      "cumulative_visits": 573440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 15,
+      "normalized_regret": 0.0001881421006413624,
+      "instantaneous_normalized_regret": 0.000811400832956507,
+      "cumulative_positive_regret": 115.59450663405306,
+      "cumulative_visits": 614400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 16,
+      "normalized_regret": 0.0002249708083879193,
+      "instantaneous_normalized_regret": 0.0020879734169486374,
+      "cumulative_positive_regret": 147.4368689851068,
+      "cumulative_visits": 655360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 17,
+      "normalized_regret": 0.00020987012800168759,
+      "instantaneous_normalized_regret": 0.0012722904595343844,
+      "cumulative_positive_regret": 146.1367675301351,
+      "cumulative_visits": 696320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 18,
+      "normalized_regret": 0.00019175252310455238,
+      "instantaneous_normalized_regret": 0.0010474401612986385,
+      "cumulative_positive_regret": 141.3753002345244,
+      "cumulative_visits": 737280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 19,
+      "normalized_regret": 0.0001805083987565784,
+      "instantaneous_normalized_regret": 0.0010344083043215412,
+      "cumulative_positive_regret": 140.47885624831957,
+      "cumulative_visits": 778240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 20,
+      "normalized_regret": 0.00016506490019374675,
+      "instantaneous_normalized_regret": 0.0008001951442226689,
+      "cumulative_positive_regret": 135.22116623871733,
+      "cumulative_visits": 819200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 21,
+      "normalized_regret": 0.0001492306978223285,
+      "instantaneous_normalized_regret": 0.000737839107268328,
+      "cumulative_positive_regret": 128.36227703885407,
+      "cumulative_visits": 860160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 22,
+      "normalized_regret": 0.0001361489718180765,
+      "instantaneous_normalized_regret": 0.0007269564756395776,
+      "cumulative_positive_regret": 122.68656148470511,
+      "cumulative_visits": 901120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 23,
+      "normalized_regret": 0.0001235669937497791,
+      "instantaneous_normalized_regret": 0.0006805786085334653,
+      "cumulative_positive_regret": 116.40999347179189,
+      "cumulative_visits": 942080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 24,
+      "normalized_regret": 0.00014409002070779245,
+      "instantaneous_normalized_regret": 0.0020354784365236114,
+      "cumulative_positive_regret": 141.64625395658828,
+      "cumulative_visits": 983040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 25,
+      "normalized_regret": 0.00014026909572458976,
+      "instantaneous_normalized_regret": 0.0014396704961029672,
+      "cumulative_positive_regret": 143.6355540219799,
+      "cumulative_visits": 1024000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 26,
+      "normalized_regret": 0.00013294380173560117,
+      "instantaneous_normalized_regret": 0.0011628871908280728,
+      "cumulative_positive_regret": 141.57983109634583,
+      "cumulative_visits": 1064960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 27,
+      "normalized_regret": 0.00012543633184667027,
+      "instantaneous_normalized_regret": 0.0010089024052341636,
+      "cumulative_positive_regret": 138.72254811586959,
+      "cumulative_visits": 1105920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 28,
+      "normalized_regret": 0.00011719492476242525,
+      "instantaneous_normalized_regret": 0.0009233075987429149,
+      "cumulative_positive_regret": 134.40851531153027,
+      "cumulative_visits": 1146880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 29,
+      "normalized_regret": 0.00010823619673007365,
+      "instantaneous_normalized_regret": 0.000788524159675796,
+      "cumulative_positive_regret": 128.56728392385068,
+      "cumulative_visits": 1187840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 30,
+      "normalized_regret": 9.989831039622669e-05,
+      "instantaneous_normalized_regret": 0.0007988173637506742,
+      "cumulative_positive_regret": 122.75504381488336,
+      "cumulative_visits": 1228800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 31,
+      "normalized_regret": 9.422280529523617e-05,
+      "instantaneous_normalized_regret": 0.0007599349764281717,
+      "cumulative_positive_regret": 119.64034925167908,
+      "cumulative_visits": 1269760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 32,
+      "normalized_regret": 0.00010771049872616934,
+      "instantaneous_normalized_regret": 0.0019704616811477118,
+      "cumulative_positive_regret": 141.17830489036467,
+      "cumulative_visits": 1310720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 33,
+      "normalized_regret": 0.0001052657882756901,
+      "instantaneous_normalized_regret": 0.0013268772485482937,
+      "cumulative_positive_regret": 142.2856606964848,
+      "cumulative_visits": 1351680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 34,
+      "normalized_regret": 0.00010073668831096747,
+      "instantaneous_normalized_regret": 0.0011732103926381274,
+      "cumulative_positive_regret": 140.28994160938575,
+      "cumulative_visits": 1392640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 35,
+      "normalized_regret": 9.591725512973306e-05,
+      "instantaneous_normalized_regret": 0.0010468679848816445,
+      "cumulative_positive_regret": 137.50697695398532,
+      "cumulative_visits": 1433600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 36,
+      "normalized_regret": 8.955889199751429e-05,
+      "instantaneous_normalized_regret": 0.0009214263590411612,
+      "cumulative_positive_regret": 132.05995978385468,
+      "cumulative_visits": 1474560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 37,
+      "normalized_regret": 8.561137632817365e-05,
+      "instantaneous_normalized_regret": 0.0009751819770220561,
+      "cumulative_positive_regret": 129.74575305287374,
+      "cumulative_visits": 1515520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 38,
+      "normalized_regret": 8.157768660104923e-05,
+      "instantaneous_normalized_regret": 0.000866029731618228,
+      "cumulative_positive_regret": 126.9740376408011,
+      "cumulative_visits": 1556480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 39,
+      "normalized_regret": 7.774769864926188e-05,
+      "instantaneous_normalized_regret": 0.0008435864603065044,
+      "cumulative_positive_regret": 124.19728373027691,
+      "cumulative_visits": 1597440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 40,
+      "normalized_regret": 8.553097640326049e-05,
+      "instantaneous_normalized_regret": 0.0017568793996122953,
+      "cumulative_positive_regret": 140.133951739102,
+      "cumulative_visits": 1638400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 41,
+      "normalized_regret": 8.27692635748742e-05,
+      "instantaneous_normalized_regret": 0.0011139564225973576,
+      "cumulative_positive_regret": 138.99939047710075,
+      "cumulative_visits": 1679360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 42,
+      "normalized_regret": 7.984073662359187e-05,
+      "instantaneous_normalized_regret": 0.0010961592665140291,
+      "cumulative_positive_regret": 137.35161602829757,
+      "cumulative_visits": 1720320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 43,
+      "normalized_regret": 7.667772163622987e-05,
+      "instantaneous_normalized_regret": 0.001053341877161366,
+      "cumulative_positive_regret": 135.05093756345894,
+      "cumulative_visits": 1761280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 44,
+      "normalized_regret": 7.406962032585962e-05,
+      "instantaneous_normalized_regret": 0.0010947481777255315,
+      "cumulative_positive_regret": 133.49123253607723,
+      "cumulative_visits": 1802240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 45,
+      "normalized_regret": 7.010393383360162e-05,
+      "instantaneous_normalized_regret": 0.0009035459117007012,
+      "cumulative_positive_regret": 129.2155708420945,
+      "cumulative_visits": 1843200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 46,
+      "normalized_regret": 6.620952424379824e-05,
+      "instantaneous_normalized_regret": 0.0008356971979964507,
+      "cumulative_positive_regret": 124.7493371991949,
+      "cumulative_visits": 1884160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 47,
+      "normalized_regret": 6.327977686518469e-05,
+      "instantaneous_normalized_regret": 0.0008870044121145187,
+      "cumulative_positive_regret": 121.82116403870435,
+      "cumulative_visits": 1925120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 48,
+      "normalized_regret": 7.227424102208442e-05,
+      "instantaneous_normalized_regret": 0.0019306594028630608,
+      "cumulative_positive_regret": 142.09693978869973,
+      "cumulative_visits": 1966080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 49,
+      "normalized_regret": 6.974090120864485e-05,
+      "instantaneous_normalized_regret": 0.0012187566911397384,
+      "cumulative_positive_regret": 139.97277836179856,
+      "cumulative_visits": 2007040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 50,
+      "normalized_regret": 6.677664963584518e-05,
+      "instantaneous_normalized_regret": 0.0010623761491465949,
+      "cumulative_positive_regret": 136.75857845421095,
+      "cumulative_visits": 2048000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 51,
+      "normalized_regret": 6.424766873694508e-05,
+      "instantaneous_normalized_regret": 0.0010186691638469022,
+      "cumulative_positive_regret": 134.2108100847288,
+      "cumulative_visits": 2088960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 52,
+      "normalized_regret": 5.9861585975052594e-05,
+      "instantaneous_normalized_regret": 0.0008223348490344465,
+      "cumulative_positive_regret": 127.50038919998403,
+      "cumulative_visits": 2129920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 53,
+      "normalized_regret": 5.685973765209174e-05,
+      "instantaneous_normalized_regret": 0.0008618135749767265,
+      "cumulative_positive_regret": 123.43566727417291,
+      "cumulative_visits": 2170880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 54,
+      "normalized_regret": 5.420434829794442e-05,
+      "instantaneous_normalized_regret": 0.0008075966071724585,
+      "cumulative_positive_regret": 119.89134573932539,
+      "cumulative_visits": 2211840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 55,
+      "normalized_regret": 5.1498703158922805e-05,
+      "instantaneous_normalized_regret": 0.0007963768945583993,
+      "cumulative_positive_regret": 116.01627847642129,
+      "cumulative_visits": 2252800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 56,
+      "normalized_regret": 6.110610167735398e-05,
+      "instantaneous_normalized_regret": 0.001959912534806544,
+      "cumulative_positive_regret": 140.16273178344744,
+      "cumulative_visits": 2293760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 57,
+      "normalized_regret": 6.05571035212981e-05,
+      "instantaneous_normalized_regret": 0.0011951285374456147,
+      "cumulative_positive_regret": 141.3838807332451,
+      "cumulative_visits": 2334720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 58,
+      "normalized_regret": 5.897389796587713e-05,
+      "instantaneous_normalized_regret": 0.0010938619838228847,
+      "cumulative_positive_regret": 140.103109919575,
+      "cumulative_visits": 2375680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 59,
+      "normalized_regret": 5.609600308212344e-05,
+      "instantaneous_normalized_regret": 0.0009942250293269804,
+      "cumulative_positive_regret": 135.5638448883828,
+      "cumulative_visits": 2416640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 60,
+      "normalized_regret": 5.283280923379394e-05,
+      "instantaneous_normalized_regret": 0.0008474932834797071,
+      "cumulative_positive_regret": 129.84191197297199,
+      "cumulative_visits": 2457600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 61,
+      "normalized_regret": 5.0282552533605374e-05,
+      "instantaneous_normalized_regret": 0.0008628613637487678,
+      "cumulative_positive_regret": 125.63397445836505,
+      "cumulative_visits": 2498560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 62,
+      "normalized_regret": 4.757501282299825e-05,
+      "instantaneous_normalized_regret": 0.0007967651086560008,
+      "cumulative_positive_regret": 120.81769656426052,
+      "cumulative_visits": 2539520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 63,
+      "normalized_regret": 4.501474309902809e-05,
+      "instantaneous_normalized_regret": 0.0006692369047556462,
+      "cumulative_positive_regret": 116.15964427218,
+      "cumulative_visits": 2580480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 64,
+      "normalized_regret": 5.1630823572282866e-05,
+      "instantaneous_normalized_regret": 0.0017376735375219568,
+      "cumulative_positive_regret": 135.3471061453252,
+      "cumulative_visits": 2621440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 65,
+      "normalized_regret": 5.0637791709650424e-05,
+      "instantaneous_normalized_regret": 0.0011447706794566206,
+      "cumulative_positive_regret": 134.8180566477733,
+      "cumulative_visits": 2662400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 66,
+      "normalized_regret": 4.8746842980124755e-05,
+      "instantaneous_normalized_regret": 0.000992577226788503,
+      "cumulative_positive_regret": 131.78026543875006,
+      "cumulative_visits": 2703360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 67,
+      "normalized_regret": 4.6126073704880746e-05,
+      "instantaneous_normalized_regret": 0.0007816014570018823,
+      "cumulative_positive_regret": 126.58470658977832,
+      "cumulative_visits": 2744320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 68,
+      "normalized_regret": 4.4497998632788175e-05,
+      "instantaneous_normalized_regret": 0.0008466933863484039,
+      "cumulative_positive_regret": 123.93938563193225,
+      "cumulative_visits": 2785280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 69,
+      "normalized_regret": 4.279265977738932e-05,
+      "instantaneous_normalized_regret": 0.0008351142285169238,
+      "cumulative_positive_regret": 120.94232676924878,
+      "cumulative_visits": 2826240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 70,
+      "normalized_regret": 4.0860391951300794e-05,
+      "instantaneous_normalized_regret": 0.0008032740207891797,
+      "cumulative_positive_regret": 117.15491580276964,
+      "cumulative_visits": 2867200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 71,
+      "normalized_regret": 3.879471850987329e-05,
+      "instantaneous_normalized_regret": 0.0007587872658249646,
+      "cumulative_positive_regret": 112.8212485816731,
+      "cumulative_visits": 2908160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 72,
+      "normalized_regret": 4.4289534263080725e-05,
+      "instantaneous_normalized_regret": 0.001809778714651452,
+      "cumulative_positive_regret": 130.61515128593663,
+      "cumulative_visits": 2949120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 73,
+      "normalized_regret": 4.390576170256565e-05,
+      "instantaneous_normalized_regret": 0.0013202808467926998,
+      "cumulative_positive_regret": 131.2817399516075,
+      "cumulative_visits": 2990080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 74,
+      "normalized_regret": 4.206815377682328e-05,
+      "instantaneous_normalized_regret": 0.0009858075928703292,
+      "cumulative_positive_regret": 127.51025682370243,
+      "cumulative_visits": 3031040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 75,
+      "normalized_regret": 3.9956115693404125e-05,
+      "instantaneous_normalized_regret": 0.0009399816814680738,
+      "cumulative_positive_regret": 122.74518741013748,
+      "cumulative_visits": 3072000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 76,
+      "normalized_regret": 3.786460024393496e-05,
+      "instantaneous_normalized_regret": 0.0009022044214702419,
+      "cumulative_positive_regret": 117.87098597535979,
+      "cumulative_visits": 3112960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 77,
+      "normalized_regret": 3.671923760478251e-05,
+      "instantaneous_normalized_regret": 0.0009261759026166563,
+      "cumulative_positive_regret": 115.80953786647564,
+      "cumulative_visits": 3153920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 78,
+      "normalized_regret": 3.503681015198737e-05,
+      "instantaneous_normalized_regret": 0.0008631239994350007,
+      "cumulative_positive_regret": 111.9384040183814,
+      "cumulative_visits": 3194880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 79,
+      "normalized_regret": 3.4027116189885205e-05,
+      "instantaneous_normalized_regret": 0.0008693880020657236,
+      "cumulative_positive_regret": 110.10630365187814,
+      "cumulative_visits": 3235840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 80,
+      "normalized_regret": 3.89631377822593e-05,
+      "instantaneous_normalized_regret": 0.0017720099160410004,
+      "cumulative_positive_regret": 127.67440988490729,
+      "cumulative_visits": 3276800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 81,
+      "normalized_regret": 3.7582890189300976e-05,
+      "instantaneous_normalized_regret": 0.0010570138330170435,
+      "cumulative_positive_regret": 124.6910097544552,
+      "cumulative_visits": 3317760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 82,
+      "normalized_regret": 3.6358211105274456e-05,
+      "instantaneous_normalized_regret": 0.0010820276502321192,
+      "cumulative_positive_regret": 122.11705080350742,
+      "cumulative_visits": 3358720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 83,
+      "normalized_regret": 3.4803970065238835e-05,
+      "instantaneous_normalized_regret": 0.0010917915646560176,
+      "cumulative_positive_regret": 118.32236095139118,
+      "cumulative_visits": 3399680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 84,
+      "normalized_regret": 3.3436105198910174e-05,
+      "instantaneous_normalized_regret": 0.0009771089816681393,
+      "cumulative_positive_regret": 115.0416009915783,
+      "cumulative_visits": 3440640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 85,
+      "normalized_regret": 3.175716580303265e-05,
+      "instantaneous_normalized_regret": 0.0007975938489880295,
+      "cumulative_positive_regret": 110.56574845983846,
+      "cumulative_visits": 3481600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 86,
+      "normalized_regret": 3.0629520965320065e-05,
+      "instantaneous_normalized_regret": 0.0008063934585337445,
+      "cumulative_positive_regret": 107.89432537159786,
+      "cumulative_visits": 3522560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 87,
+      "normalized_regret": 2.9179841442767435e-05,
+      "instantaneous_normalized_regret": 0.0007723378504257059,
+      "cumulative_positive_regret": 103.98294857813062,
+      "cumulative_visits": 3563520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 88,
+      "normalized_regret": 3.398910502682197e-05,
+      "instantaneous_normalized_regret": 0.0017486428970631324,
+      "cumulative_positive_regret": 122.51304928707927,
+      "cumulative_visits": 3604480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 89,
+      "normalized_regret": 3.458361572560819e-05,
+      "instantaneous_normalized_regret": 0.0012590864974529135,
+      "cumulative_positive_regret": 126.07249611076114,
+      "cumulative_visits": 3645440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 90,
+      "normalized_regret": 3.3749779355817896e-05,
+      "instantaneous_normalized_regret": 0.00108202388055936,
+      "cumulative_positive_regret": 124.4151866172871,
+      "cumulative_visits": 3686400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 91,
+      "normalized_regret": 3.293295953835223e-05,
+      "instantaneous_normalized_regret": 0.0010056888089250073,
+      "cumulative_positive_regret": 122.75299606487259,
+      "cumulative_visits": 3727360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 92,
+      "normalized_regret": 3.188963835761791e-05,
+      "instantaneous_normalized_regret": 0.0009052418802702244,
+      "cumulative_positive_regret": 120.17036201577872,
+      "cumulative_visits": 3768320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 93,
+      "normalized_regret": 3.026982355285382e-05,
+      "instantaneous_normalized_regret": 0.000775236440680636,
+      "cumulative_positive_regret": 115.306233463415,
+      "cumulative_visits": 3809280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 94,
+      "normalized_regret": 2.9296436078485332e-05,
+      "instantaneous_normalized_regret": 0.0009152807993298758,
+      "cumulative_positive_regret": 112.79831004682737,
+      "cumulative_visits": 3850240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 95,
+      "normalized_regret": 2.8030252370251288e-05,
+      "instantaneous_normalized_regret": 0.0007687680378693465,
+      "cumulative_positive_regret": 109.07131802312182,
+      "cumulative_visits": 3891200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 96,
+      "normalized_regret": 3.226140810509363e-05,
+      "instantaneous_normalized_regret": 0.0017742949434822013,
+      "cumulative_positive_regret": 126.85701849452497,
+      "cumulative_visits": 3932160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 97,
+      "normalized_regret": 3.326854478613694e-05,
+      "instantaneous_normalized_regret": 0.0014703232266767617,
+      "cumulative_positive_regret": 132.17992066069638,
+      "cumulative_visits": 3973120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 98,
+      "normalized_regret": 3.2653075294130936e-05,
+      "instantaneous_normalized_regret": 0.0011349971413601692,
+      "cumulative_positive_regret": 131.0720564766651,
+      "cumulative_visits": 4014080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 99,
+      "normalized_regret": 3.228362982062605e-05,
+      "instantaneous_normalized_regret": 0.0011040847562693878,
+      "cumulative_positive_regret": 130.91141026783146,
+      "cumulative_visits": 4055040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 100,
+      "normalized_regret": 3.101862424438424e-05,
+      "instantaneous_normalized_regret": 0.0009648036950105812,
+      "cumulative_positive_regret": 127.05228490499783,
+      "cumulative_visits": 4096000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 101,
+      "normalized_regret": 3.0138175274572876e-05,
+      "instantaneous_normalized_regret": 0.0008945323057399739,
+      "cumulative_positive_regret": 124.680425583897,
+      "cumulative_visits": 4136960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 102,
+      "normalized_regret": 2.8908723254958794e-05,
+      "instantaneous_normalized_regret": 0.0008435432783023414,
+      "cumulative_positive_regret": 120.77833306135744,
+      "cumulative_visits": 4177920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 103,
+      "normalized_regret": 2.7670076404928656e-05,
+      "instantaneous_normalized_regret": 0.0008210595018857802,
+      "cumulative_positive_regret": 116.73673194322541,
+      "cumulative_visits": 4218880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 104,
+      "normalized_regret": 3.1334265700655564e-05,
+      "instantaneous_normalized_regret": 0.0018916243651685837,
+      "cumulative_positive_regret": 133.4789584022806,
+      "cumulative_visits": 4259840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 105,
+      "normalized_regret": 3.0716673127652225e-05,
+      "instantaneous_normalized_regret": 0.001229151404677793,
+      "cumulative_positive_regret": 132.1062677874067,
+      "cumulative_visits": 4300800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 106,
+      "normalized_regret": 2.9996632010275148e-05,
+      "instantaneous_normalized_regret": 0.0011277861172762293,
+      "cumulative_positive_regret": 130.23817699693222,
+      "cumulative_visits": 4341760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 107,
+      "normalized_regret": 2.8626780719010298e-05,
+      "instantaneous_normalized_regret": 0.0009549067165838742,
+      "cumulative_positive_regret": 125.46316439282081,
+      "cumulative_visits": 4382720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 108,
+      "normalized_regret": 2.730383567262876e-05,
+      "instantaneous_normalized_regret": 0.000959364548980998,
+      "cumulative_positive_regret": 120.7834317882944,
+      "cumulative_visits": 4423680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 109,
+      "normalized_regret": 2.6225223367121766e-05,
+      "instantaneous_normalized_regret": 0.0009000101234686534,
+      "cumulative_positive_regret": 117.08618125378652,
+      "cumulative_visits": 4464640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 110,
+      "normalized_regret": 2.515706409019557e-05,
+      "instantaneous_normalized_regret": 0.0008421400100094255,
+      "cumulative_positive_regret": 113.34766796478516,
+      "cumulative_visits": 4505600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 111,
+      "normalized_regret": 2.4420850647891017e-05,
+      "instantaneous_normalized_regret": 0.0008171116482781182,
+      "cumulative_positive_regret": 111.03086272167539,
+      "cumulative_visits": 4546560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 112,
+      "normalized_regret": 2.724806678151558e-05,
+      "instantaneous_normalized_regret": 0.0017285368576762307,
+      "cumulative_positive_regret": 125.00105132153836,
+      "cumulative_visits": 4587520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 113,
+      "normalized_regret": 2.7649215812944744e-05,
+      "instantaneous_normalized_regret": 0.0012552773290832517,
+      "cumulative_positive_regret": 127.97384240589848,
+      "cumulative_visits": 4628480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 114,
+      "normalized_regret": 2.6672920050231813e-05,
+      "instantaneous_normalized_regret": 0.0010475056321330352,
+      "cumulative_positive_regret": 124.54759979935443,
+      "cumulative_visits": 4669440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 115,
+      "normalized_regret": 2.5193683620966192e-05,
+      "instantaneous_normalized_regret": 0.0009327233818640756,
+      "cumulative_positive_regret": 118.67232732819915,
+      "cumulative_visits": 4710400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 116,
+      "normalized_regret": 2.442089538111248e-05,
+      "instantaneous_normalized_regret": 0.0008890322869871379,
+      "cumulative_positive_regret": 116.03246547800259,
+      "cumulative_visits": 4751360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 117,
+      "normalized_regret": 2.366448995079278e-05,
+      "instantaneous_normalized_regret": 0.0009412372773143166,
+      "cumulative_positive_regret": 113.40780848098325,
+      "cumulative_visits": 4792320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 118,
+      "normalized_regret": 2.3023331810867505e-05,
+      "instantaneous_normalized_regret": 0.0009238274397726208,
+      "cumulative_positive_regret": 111.2782091748297,
+      "cumulative_visits": 4833280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 119,
+      "normalized_regret": 2.2185936828928267e-05,
+      "instantaneous_normalized_regret": 0.0007988230903747442,
+      "cumulative_positive_regret": 108.13958072903532,
+      "cumulative_visits": 4874240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 120,
+      "normalized_regret": 2.5693105496755638e-05,
+      "instantaneous_normalized_regret": 0.0018030307896581507,
+      "cumulative_positive_regret": 126.28675213765331,
+      "cumulative_visits": 4915200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 121,
+      "normalized_regret": 2.5232689231478973e-05,
+      "instantaneous_normalized_regret": 0.0011208946279039629,
+      "cumulative_positive_regret": 125.05724506148682,
+      "cumulative_visits": 4956160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 122,
+      "normalized_regret": 2.476790202949638e-05,
+      "instantaneous_normalized_regret": 0.0012201042832089425,
+      "cumulative_positive_regret": 123.76817858963695,
+      "cumulative_visits": 4997120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 123,
+      "normalized_regret": 2.3992686402881806e-05,
+      "instantaneous_normalized_regret": 0.0009465464047425567,
+      "cumulative_positive_regret": 120.87707351263077,
+      "cumulative_visits": 5038080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 124,
+      "normalized_regret": 2.2881300319326316e-05,
+      "instantaneous_normalized_regret": 0.0008923196954459216,
+      "cumulative_positive_regret": 116.21503957387114,
+      "cumulative_visits": 5079040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 125,
+      "normalized_regret": 2.2294365629759295e-05,
+      "instantaneous_normalized_regret": 0.0008937544783460373,
+      "cumulative_positive_regret": 114.14715202436759,
+      "cumulative_visits": 5120000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 126,
+      "normalized_regret": 2.1809458322464335e-05,
+      "instantaneous_normalized_regret": 0.0008368288170365591,
+      "cumulative_positive_regret": 112.55774202390553,
+      "cumulative_visits": 5160960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 127,
+      "normalized_regret": 2.0880376878221617e-05,
+      "instantaneous_normalized_regret": 0.0008025328781480854,
+      "cumulative_positive_regret": 108.6180500903586,
+      "cumulative_visits": 5201920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 128,
+      "normalized_regret": 2.4516706394389262e-05,
+      "instantaneous_normalized_regret": 0.001915044667245424,
+      "cumulative_positive_regret": 128.53814962101558,
+      "cumulative_visits": 5242880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 129,
+      "normalized_regret": 2.4285411064901094e-05,
+      "instantaneous_normalized_regret": 0.00119762093925679,
+      "cumulative_positive_regret": 128.320226401167,
+      "cumulative_visits": 5283840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 130,
+      "normalized_regret": 2.3652972291152036e-05,
+      "instantaneous_normalized_regret": 0.0010760493019502358,
+      "cumulative_positive_regret": 125.94734685592637,
+      "cumulative_visits": 5324800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 131,
+      "normalized_regret": 2.30739048625429e-05,
+      "instantaneous_normalized_regret": 0.0010652989163560417,
+      "cumulative_positive_regret": 123.8090357552382,
+      "cumulative_visits": 5365760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 132,
+      "normalized_regret": 2.2697191440705268e-05,
+      "instantaneous_normalized_regret": 0.0010267054164905828,
+      "cumulative_positive_regret": 122.71735890628999,
+      "cumulative_visits": 5406720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 133,
+      "normalized_regret": 2.1720817172250716e-05,
+      "instantaneous_normalized_regret": 0.0008671691068698955,
+      "cumulative_positive_regret": 118.32806129292679,
+      "cumulative_visits": 5447680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 134,
+      "normalized_regret": 2.0936539897463837e-05,
+      "instantaneous_normalized_regret": 0.0009496010478810782,
+      "cumulative_positive_regret": 114.91313034281592,
+      "cumulative_visits": 5488640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 135,
+      "normalized_regret": 2.0018562040984907e-05,
+      "instantaneous_normalized_regret": 0.0009128814839133965,
+      "cumulative_positive_regret": 110.69464066183014,
+      "cumulative_visits": 5529600.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 136,
+      "normalized_regret": 2.283307604652625e-05,
+      "instantaneous_normalized_regret": 0.0018340361456329237,
+      "cumulative_positive_regret": 127.19302010173726,
+      "cumulative_visits": 5570560.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 137,
+      "normalized_regret": 2.2727024116169447e-05,
+      "instantaneous_normalized_regret": 0.0012566425273322012,
+      "cumulative_positive_regret": 127.53315036836717,
+      "cumulative_visits": 5611520.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 138,
+      "normalized_regret": 2.2092752382962418e-05,
+      "instantaneous_normalized_regret": 0.0011026931417248077,
+      "cumulative_positive_regret": 124.8788409896474,
+      "cumulative_visits": 5652480.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 139,
+      "normalized_regret": 2.1500036560827283e-05,
+      "instantaneous_normalized_regret": 0.0009898769827227974,
+      "cumulative_positive_regret": 122.40916815687649,
+      "cumulative_visits": 5693440.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 140,
+      "normalized_regret": 2.0915921399914905e-05,
+      "instantaneous_normalized_regret": 0.0009383347526464077,
+      "cumulative_positive_regret": 119.94025967567204,
+      "cumulative_visits": 5734400.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 141,
+      "normalized_regret": 1.9866871301435738e-05,
+      "instantaneous_normalized_regret": 0.0009593784245575575,
+      "cumulative_positive_regret": 114.7383338394599,
+      "cumulative_visits": 5775360.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 142,
+      "normalized_regret": 1.8961414429083943e-05,
+      "instantaneous_normalized_regret": 0.0007784635361702057,
+      "cumulative_positive_regret": 110.28565397216951,
+      "cumulative_visits": 5816320.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 143,
+      "normalized_regret": 1.866589138566077e-05,
+      "instantaneous_normalized_regret": 0.0008944661234254799,
+      "cumulative_positive_regret": 109.33135229540312,
+      "cumulative_visits": 5857280.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 144,
+      "normalized_regret": 2.18179156876128e-05,
+      "instantaneous_normalized_regret": 0.0018215018217013386,
+      "cumulative_positive_regret": 128.6873030253053,
+      "cumulative_visits": 5898240.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 145,
+      "normalized_regret": 2.1988022257703378e-05,
+      "instantaneous_normalized_regret": 0.0012048244628249925,
+      "cumulative_positive_regret": 130.5912617929519,
+      "cumulative_visits": 5939200.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 146,
+      "normalized_regret": 2.1319658021573943e-05,
+      "instantaneous_normalized_regret": 0.0010415219303009915,
+      "cumulative_positive_regret": 127.49496611429562,
+      "cumulative_visits": 5980160.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 147,
+      "normalized_regret": 2.078155572394035e-05,
+      "instantaneous_normalized_regret": 0.000961534494162147,
+      "cumulative_positive_regret": 125.12824080053171,
+      "cumulative_visits": 6021120.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 148,
+      "normalized_regret": 2.0568550269707218e-05,
+      "instantaneous_normalized_regret": 0.0010302765606380409,
+      "cumulative_positive_regret": 124.68819721898673,
+      "cumulative_visits": 6062080.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 149,
+      "normalized_regret": 1.9725034486508032e-05,
+      "instantaneous_normalized_regret": 0.0008361354208400041,
+      "cumulative_positive_regret": 120.38267447253797,
+      "cumulative_visits": 6103040.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 150,
+      "normalized_regret": 1.891724815364658e-05,
+      "instantaneous_normalized_regret": 0.0008179074946708994,
+      "cumulative_positive_regret": 116.22757265600458,
+      "cumulative_visits": 6144000.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 151,
+      "normalized_regret": 1.8201461662418144e-05,
+      "instantaneous_normalized_regret": 0.0007260553514841477,
+      "cumulative_positive_regret": 112.57531232358973,
+      "cumulative_visits": 6184960.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 152,
+      "normalized_regret": 2.0437216860558144e-05,
+      "instantaneous_normalized_regret": 0.0017300541110579545,
+      "cumulative_positive_regret": 127.24047719648615,
+      "cumulative_visits": 6225920.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 153,
+      "normalized_regret": 2.0383374494262086e-05,
+      "instantaneous_normalized_regret": 0.001232333642393238,
+      "cumulative_positive_regret": 127.74016195060119,
+      "cumulative_visits": 6266880.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 154,
+      "normalized_regret": 2.0190577033214337e-05,
+      "instantaneous_normalized_regret": 0.001160156785853084,
+      "cumulative_positive_regret": 127.35892943319072,
+      "cumulative_visits": 6307840.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 155,
+      "normalized_regret": 1.935305974024573e-05,
+      "instantaneous_normalized_regret": 0.0009953862246629482,
+      "cumulative_positive_regret": 122.86870567887209,
+      "cumulative_visits": 6348800.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 156,
+      "normalized_regret": 1.890205295699852e-05,
+      "instantaneous_normalized_regret": 0.0009876549123506145,
+      "cumulative_positive_regret": 120.77958190251086,
+      "cumulative_visits": 6389760.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 157,
+      "normalized_regret": 1.7994326284748105e-05,
+      "instantaneous_normalized_regret": 0.0008319325210901587,
+      "cumulative_positive_regret": 115.71647392585534,
+      "cumulative_visits": 6430720.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 158,
+      "normalized_regret": 1.715148378947399e-05,
+      "instantaneous_normalized_regret": 0.0008059491258455556,
+      "cumulative_positive_regret": 110.99891461066304,
+      "cumulative_visits": 6471680.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 159,
+      "normalized_regret": 1.6698989062878604e-05,
+      "instantaneous_normalized_regret": 0.000796850368976712,
+      "cumulative_positive_regret": 108.7545041304657,
+      "cumulative_visits": 6512640.0,
+      "train_trajectories": 8192
+    },
+    {
+      "iteration": 160,
+      "normalized_regret": 1.8902959985396124e-05,
+      "instantaneous_normalized_regret": 0.001658950308650813,
+      "cumulative_positive_regret": 123.88243856029204,
+      "cumulative_visits": 6553600.0,
+      "train_trajectories": 8192
+    }
+  ],
+  "normalized_regret_drop": 0.9870662032922619,
+  "normalized_regret_drop_min": 0.85,
+  "train_trajectories_per_iteration": 8192,
+  "evaluation_trajectories": 65536,
+  "stability_health_gate": {
+    "STATUS": "PASS",
+    "gate": "anchor_stability_and_convergence",
+    "checks": [
+      {
+        "name": "u_stab",
+        "value": 0.7480805969238281,
+        "band": [
+          0.55,
+          0.85
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "iterations",
+        "value": 160.0,
+        "band": [
+          160.0,
+          null
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "normalized_regret_drop",
+        "value": 0.9870662032922619,
+        "band": [
+          0.85,
+          null
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      }
+    ],
+    "diagnostics": {
+      "failed_checks": [],
+      "hint": "u_stab 顶死 0.99+ 说明保底激励被重复叠加到稳定度通道；NR 下降不足说明 MCCFR 迭代欠收敛（提高 ITER 或在单步内回放全部反事实动作）"
+    }
+  },
+  "gpu_memory_peak_bytes": 537489408,
+  "final_metrics": {
+    "u_win": 0.3326977392088851,
+    "u_distract": 0.2581653594970703,
+    "u_stab": 0.7480805969238281,
+    "u_res": 0.25752465565999355,
+    "lock_rate": 0.724794660295759,
+    "disabled_mask": 0.6403732299804688
+  },
+  "bystander_three_state": {
+    "n_full_content": 0.3297233581542969,
+    "n_contact_only": 0.017366409301757812,
+    "n_undiscovered": 0.6529102325439453
+  },
+  "A_utility_vector": [
+    0.3327014513006143,
+    0.25753114636869173,
+    0.7480883562571274,
+    0.25819211271208914
+  ],
+  "gate": {
+    "STATUS": "PASS",
+    "gate": "anchor_non_degenerate",
+    "checks": [
+      {
+        "name": "u_win",
+        "value": 0.3326977392088851,
+        "band": [
+          0.3,
+          0.7
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "u_distract",
+        "value": 0.2581653594970703,
+        "band": [
+          0.15,
+          0.55
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "lock_rate",
+        "value": 0.724794660295759,
+        "band": [
+          0.25,
+          0.75
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      },
+      {
+        "name": "disabled_mask",
+        "value": 0.6403732299804688,
+        "band": [
+          0.25,
+          0.7
+        ],
+        "passed": true,
+        "distance_to_band": 0.0
+      }
+    ],
+    "diagnostics": {
+      "failed_checks": [],
+      "hint": "u_win 越界：排查 A 与 R_k 在预算/成本/信号产出/平局结算上的优势不对称；u_distract 越界：排查 D 响应是否仍为严格劣策略，需给 D 真实经济激励（资源回血/保底收益/无视惩罚）"
+    }
+  },
+  "calibrated_parameters": {
+    "d_incentive": 0.05,
+    "budget": [
+      12.0,
+      12.0
+    ],
+    "p1": 0.55,
+    "p2": 0.625,
+    "p3": 0.475,
+    "skew": 0.4,
+    "hysteresis": 0.175,
+    "shock_amp": 0.35,
+    "premium": 0.0,
+    "fatigue": 0.0,
+    "content_vis": 0.95,
+    "mask_gain": 1.0,
+    "crowd_coef": 0.35,
+    "d_recovery": 0.5,
+    "ignore_penalty": 0.1,
+    "Q": 0.65,
+    "alpha": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "delta_heterogeneity": false,
+    "M_src": 0.0
+  },
+  "d_incentive_calibration_trace": [
+    {
+      "regret_discount": 0.9,
+      "content_vis": 0.85,
+      "u_distract": 0.2812,
+      "u_stab": 0.7355,
+      "u_win": 0.3331,
+      "lock_rate": 0.7535,
+      "mask_rate": 0.6466,
+      "NR_drop": 0.985
+    },
+    {
+      "regret_discount": 0.9,
+      "content_vis": 0.95,
+      "u_distract": 0.2801,
+      "u_stab": 0.7375,
+      "u_win": 0.3333,
+      "lock_rate": 0.7251,
+      "mask_rate": 0.6454,
+      "NR_drop": 0.9849
+    },
+    {
+      "regret_discount": 0.95,
+      "content_vis": 0.85,
+      "u_distract": 0.2795,
+      "u_stab": 0.7346,
+      "u_win": 0.333,
+      "lock_rate": 0.7535,
+      "mask_rate": 0.6459,
+      "NR_drop": 0.9751
+    },
+    {
+      "regret_discount": 0.95,
+      "content_vis": 0.95,
+      "u_distract": 0.276,
+      "u_stab": 0.7357,
+      "u_win": 0.3328,
+      "lock_rate": 0.7251,
+      "mask_rate": 0.6447,
+      "NR_drop": 0.9753
+    }
+  ]
+}

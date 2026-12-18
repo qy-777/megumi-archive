@@ -1,0 +1,164 @@
+{
+  "STATUS": "PASS",
+  "suite": "suite_f_calibration_bias",
+  "device": "cuda",
+  "design": "2^4 full factorial",
+  "n_rows": 16,
+  "iterations": 60,
+  "trajectories": 65536,
+  "train_trajectories": 2048,
+  "master_seed": 20261215,
+  "factors": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "factor_semantics": {
+    "F1": "遗漏未发现分母 -> p_hat 高估 35%（可见度分母偏倚）",
+    "F2": "缺失中间层标注 -> 三层正确率错配 alpha=(0.6,0.2,0.2) + 定向偏斜 0.4 + D 通道误归因",
+    "F3": "忽略 xi_t 相关性 -> 关闭马尔可夫持续性并令 rho_vis=0，用乘积期望替代联合期望",
+    "F4": "有限样本噪声 -> 浓度 6.0 的 Dirichlet 有限样本矩阵估计（真实 45.0）"
+  },
+  "main_effects": {
+    "F1": -3.7841484254563795e-05,
+    "F2": -0.0012313613531246548,
+    "F3": -0.001913798869398714,
+    "F4": -0.0028884300546555414
+  },
+  "mean_utility_loss": 0.03548399687702495,
+  "max_utility_loss": 0.04290541135511422,
+  "worst_row": 0,
+  "max_mc_standard_error": 0.001025043890320807,
+  "anova": {
+    "dv": "utility_loss",
+    "source_csv": "suite_f_results.csv",
+    "N": 16,
+    "grand_mean": 0.03548399687702495,
+    "ss_total": 0.00039380100831577075,
+    "ss_between_rows": 0.00039380100831577075,
+    "ms_within": 3.088251455487051e-05,
+    "practical_significance": "OK",
+    "ss_total_min": 1e-06,
+    "effect_min": 0.0001,
+    "main": [
+      {
+        "factor": "F4",
+        "eta2": 0.08474359389092805,
+        "ss": 3.3372112722549656e-05,
+        "F": 1.0806151378397557,
+        "p": 0.3208702327465446,
+        "flag": "OK",
+        "effect": -0.0028884300546555414,
+        "ci95": [
+          -0.008334489820990982,
+          0.0025576297116798995
+        ],
+        "mean_minus": 0.03692821190435272,
+        "mean_plus": 0.03403978184969718
+      },
+      {
+        "factor": "F3",
+        "eta2": 0.037202810913829924,
+        "ss": 1.4650504450047184e-05,
+        "F": 0.47439480434848985,
+        "p": 0.5052398890622917,
+        "flag": "OK",
+        "effect": -0.001913798869398714,
+        "ci95": [
+          -0.007359858635734155,
+          0.003532260896936727
+        ],
+        "mean_minus": 0.036440896311724306,
+        "mean_plus": 0.03452709744232559
+      },
+      {
+        "factor": "F2",
+        "eta2": 0.015401187401258959,
+        "ss": 6.065003127875923e-06,
+        "F": 0.196389549727239,
+        "p": 0.666240234553849,
+        "flag": "OK",
+        "effect": -0.0012313613531246548,
+        "ci95": [
+          -0.006677421119460096,
+          0.004214698413210786
+        ],
+        "mean_minus": 0.03609967755358728,
+        "mean_plus": 0.03486831620046262
+      },
+      {
+        "factor": "F1",
+        "eta2": 1.4545193134093378e-05,
+        "ss": 5.727911722353598e-09,
+        "F": "—",
+        "p": "—",
+        "flag": "NEGLIGIBLE",
+        "effect": -3.7841484254563795e-05,
+        "ci95": [
+          -0.005483901250590005,
+          0.005408218282080877
+        ],
+        "mean_minus": 0.03550291761915223,
+        "mean_plus": 0.03546507613489767
+      }
+    ],
+    "interactions": [],
+    "n_negligible": 1
+  },
+  "runtime_s": 29.323113441467285,
+  "gpu_peak_bytes": 2987255808,
+  "academic_constraints": {
+    "fix1_u_win_band": [
+      0.3,
+      0.7
+    ],
+    "fix2_u_distract_band": [
+      0.15,
+      0.55
+    ],
+    "phase2_u_stab_band": [
+      0.55,
+      0.85
+    ],
+    "phase2_normalized_regret_drop_min": 0.85,
+    "phase2_min_solve_iterations": 120,
+    "phase2_min_anchor_iterations": 160,
+    "fix3_ss_total_min": 1e-06,
+    "fix3_effect_min": 0.0001,
+    "fix4_oos_local_band": [
+      0.005,
+      0.02
+    ],
+    "fix4_oos_stress_band": [
+      0.03,
+      0.08
+    ],
+    "mask_band": [
+      0.25,
+      0.7
+    ],
+    "lock_band": [
+      0.25,
+      0.75
+    ],
+    "exploitability_max": 0.0001,
+    "mc_standard_error_max": 0.002,
+    "crosscheck_max_error": 0.001,
+    "min_trajectories": 65536,
+    "master_seed": 20261215
+  },
+  "engine_and_script_sha256": {
+    "core/channel.py": "eed4c7af804d2f978c8c16dfd57facf15dc2c07e71d694bf5cd5b7398b4d99a6",
+    "core/efg_compiler.py": "be3aea1394252f76bf4bf905082186a38957a466d9039796b4376578734a1bdb",
+    "solvers/batched_cfr.py": "9faa1d0fd312c1b9e3adc0134c23e498d2474e00fea155c9b447d8f68e421782",
+    "experiments/orthogonal.py": "93bddd10bb8b8f739ba4b780789691710b1cf738984e698e2480c20e19bf34ce",
+    "scenarios/megumi_n4_t4.py": "39d569e8fa6bee23cff9bdae16a6edf8d49d5e3095964186860d45821d49df14",
+    "experiments/run_megumi_l32.py": "17b126cc86f523149898c78998c708ce741638cfa0e410fd0b6db6f3acc6a982",
+    "experiments/_academic_gates.py": "8237e41899f37be87cab88bf3ff013abb27fd8dfd88c0eabde5f0232dc5fd62c",
+    "experiments/_suite_common.py": "91f985434be373f84b3a9c8e096a7493c425d10a3227f9d27af0aee98f60b162",
+    "solvers/mccfr_trajectory.py": "43be897fbb813456ec4813d3c4b66beec1851a8c864a8210adbea2e66706f8cf",
+    "experiments/n8_trajectory_env.py": "7816e8b6b8c23c35dc83dcd7e67610b045d0dbc697e345048c78797756560b0c",
+    "experiments/run_suite_f_calibration_bias.py": "043794bba725e5c096bb509a3123d026b4ccbe5b25b77ba4fd890a17fcf6129f"
+  }
+}

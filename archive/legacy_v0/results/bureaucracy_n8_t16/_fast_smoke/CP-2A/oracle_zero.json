@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "parameters": {
+    "p_hazard": 0.3,
+    "p_am": 0.65,
+    "bypass_meta_vis": 0.55,
+    "audit_vis": 0.55,
+    "M_src_attr": 0.05,
+    "Q": 0.65,
+    "alpha": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "skew_dir": 0,
+    "meta_fp": 0.08,
+    "peer_crowd_coef": 0.3,
+    "hysteresis_asym": 0.2,
+    "shock_amp_persist": 0.15,
+    "content_vis": 0.9,
+    "budget_scale": 0.65,
+    "fatigue": 0.12,
+    "prior_bias": 0.5,
+    "mid_retaliation": 0.35,
+    "fuse_penalty": 0.65,
+    "phi_e": 1,
+    "phi_m": 1,
+    "mid_kernel": 1,
+    "audit_motive": 1,
+    "delta_forget": 0.0,
+    "a4_on": 1,
+    "res_dim": 1,
+    "premium": 0.0,
+    "rho_vis": 0.0,
+    "obs_confirm": 0,
+    "silence_bias": 0,
+    "audit_coupling": 0,
+    "prior_stickiness": 0.25,
+    "vis_asymmetry": 0,
+    "gamma": 1.0,
+    "flow": 0.0,
+    "absorbing_exit": 0,
+    "preference": 0,
+    "timing": "T0_simultaneous",
+    "fuse_threshold": 0.6674988403320312,
+    "bypass_exemption": 0.45,
+    "fake_boost": 0.2572127795219421,
+    "pure_channel_mediation": 1,
+    "drop_audit": 0,
+    "collapse_middle": 0,
+    "compress_Z": 0
+  },
+  "seed": 20261215,
+  "matrix_seed": 20261222,
+  "discount": 0.9,
+  "iterations": 240,
+  "train": 16384,
+  "evaluation": 65536,
+  "ensemble_size": 10,
+  "policy_max_diff": 0.0,
+  "metrics": [
+    "u_merit_promo",
+    "u_res",
+    "u_trust",
+    "u_escalation"
+  ],
+  "anchor": [
+    0.575558161051049,
+    0.4114668006445754,
+    0.6813337027856505,
+    0.2367086410522461
+  ],
+  "oracle": [
+    0.575558161051049,
+    0.4114668006445754,
+    0.6813337027856505,
+    0.2367086410522461
+  ],
+  "absolute_error": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mc_se": [
+    0.00029817225858272997,
+    0.00015980393376663612,
+    0.00016404373944299116,
+    0.00029255437419554585
+  ]
+}

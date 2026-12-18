@@ -1,0 +1,24 @@
+{
+  "laws": [
+    {
+      "joint": [
+        0.55,
+        0.1,
+        0.0,
+        0.35
+      ],
+      "analytic_marginal_error": 0.0
+    },
+    {
+      "joint": [
+        0.2,
+        0.45,
+        0.35,
+        0.0
+      ],
+      "analytic_marginal_error": 0.0
+    }
+  ],
+  "p": 0.65,
+  "q": 0.55
+}

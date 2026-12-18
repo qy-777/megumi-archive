@@ -1,0 +1,440 @@
+{
+  "p_am": {
+    "levels": [
+      0.3,
+      0.85
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.2711237668991089,
+      22.0
+    ],
+    "wired": true
+  },
+  "bypass_meta_vis": {
+    "levels": [
+      0.2,
+      0.85
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.11748600006103516,
+      20.0
+    ],
+    "wired": true
+  },
+  "audit_vis": {
+    "levels": [
+      0.2,
+      0.8
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.26069796085357666,
+      20.0
+    ],
+    "wired": true
+  },
+  "M_src_attr": {
+    "levels": [
+      0,
+      0.3
+    ],
+    "context": {
+      "content_vis": 0.9
+    },
+    "changed": true,
+    "delta": [
+      0.39705878496170044,
+      0.3676471710205078,
+      0.0
+    ],
+    "wired": true
+  },
+  "Q": {
+    "levels": [
+      0.5,
+      0.85
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.579060435295105,
+      22.0
+    ],
+    "wired": true
+  },
+  "alpha": {
+    "levels": [
+      [
+        0.7,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.7
+      ]
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.36689460277557373,
+      20.0
+    ],
+    "wired": true
+  },
+  "skew_dir": {
+    "levels": [
+      -0.5,
+      0.6
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.5330199599266052,
+      22.0
+    ],
+    "wired": true
+  },
+  "meta_fp": {
+    "levels": [
+      0,
+      0.25
+    ],
+    "context": {
+      "bypass_meta_vis": 0.2
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.10157454013824463,
+      20.0
+    ],
+    "wired": true
+  },
+  "peer_crowd_coef": {
+    "levels": [
+      0.1,
+      0.6
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.0,
+      0.18750005960464478,
+      0.0
+    ],
+    "wired": true
+  },
+  "hysteresis_asym": {
+    "levels": [
+      0.08,
+      0.45
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.22900956869125366,
+      20.0
+    ],
+    "wired": true
+  },
+  "shock_amp_persist": {
+    "levels": [
+      0.0,
+      0.4
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.5,
+      0.11764705181121826,
+      20.0
+    ],
+    "wired": true
+  },
+  "content_vis": {
+    "levels": [
+      0,
+      0.9
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.3689202070236206,
+      21.0
+    ],
+    "wired": true
+  },
+  "budget_scale": {
+    "levels": [
+      0.5,
+      1.05
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.43489372730255127,
+      20.0
+    ],
+    "wired": true
+  },
+  "fatigue": {
+    "levels": [
+      0,
+      0.45
+    ],
+    "context": {
+      "delta_forget": 0
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.19105076789855957,
+      20.0
+    ],
+    "wired": true
+  },
+  "prior_bias": {
+    "levels": [
+      0.35,
+      0.65
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.017647087574005127,
+      0.017647147178649902,
+      0.0
+    ],
+    "wired": true
+  },
+  "mid_retaliation": {
+    "levels": [
+      0.05,
+      0.7
+    ],
+    "context": {
+      "bypass_meta_vis": 0.85
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.17080456018447876,
+      20.0
+    ],
+    "wired": true
+  },
+  "fuse_penalty": {
+    "levels": [
+      0.15,
+      1.2
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.0,
+      0.18911728262901306,
+      0.0
+    ],
+    "wired": true
+  },
+  "phi_e": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "compress_Z": 0
+    },
+    "changed": true,
+    "delta": [
+      0.5,
+      0.04411768913269043,
+      8.0
+    ],
+    "wired": true
+  },
+  "phi_m": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "compress_Z": 0
+    },
+    "changed": true,
+    "delta": [
+      0.5,
+      0.13936269283294678,
+      20.0
+    ],
+    "wired": true
+  },
+  "mid_kernel": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "phi_m": 1
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.2006339430809021,
+      22.0
+    ],
+    "wired": true
+  },
+  "audit_motive": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.9584615230560303,
+      20.0
+    ],
+    "wired": true
+  },
+  "delta_forget": {
+    "levels": [
+      0,
+      0.2
+    ],
+    "context": {
+      "fatigue": 0.45
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.29935550689697266,
+      20.0
+    ],
+    "wired": true
+  },
+  "a4_on": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.15429437160491943,
+      20.0
+    ],
+    "wired": true
+  },
+  "res_dim": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      0.5,
+      0.0847507119178772,
+      4.0
+    ],
+    "wired": true
+  },
+  "premium": {
+    "levels": [
+      0,
+      0.275
+    ],
+    "context": {
+      "a4_on": 1
+    },
+    "changed": true,
+    "delta": [
+      0.5,
+      0.12455195188522339,
+      4.0
+    ],
+    "wired": true
+  },
+  "rho_vis": {
+    "levels": [
+      -1,
+      1
+    ],
+    "context": {
+      "audit_coupling": 0
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.21760129928588867,
+      22.0
+    ],
+    "wired": true
+  },
+  "obs_confirm": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {},
+    "changed": true,
+    "delta": [
+      1.0,
+      0.274874210357666,
+      22.0
+    ],
+    "wired": true
+  },
+  "silence_bias": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "obs_confirm": 1
+    },
+    "changed": true,
+    "delta": [
+      1.0,
+      0.5915501713752747,
+      20.0
+    ],
+    "wired": true
+  },
+  "audit_coupling": {
+    "levels": [
+      0,
+      1
+    ],
+    "context": {
+      "rho_vis": 0
+    },
+    "changed": true,
+    "delta": [
+      0.5,
+      0.20178502798080444,
+      20.0
+    ],
+    "wired": true
+  }
+}
